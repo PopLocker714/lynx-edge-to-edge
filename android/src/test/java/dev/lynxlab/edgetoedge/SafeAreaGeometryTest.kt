@@ -35,4 +35,16 @@ class SafeAreaGeometryTest {
         assertEquals(20f, tiny.left)
         assertEquals(0f, tiny.keyboardHeight)
     }
+
+    @Test
+    fun keyboardOverlapExcludesViewAreaOutsideWindow() {
+        val hidden = relativeSnapshot(Snapshot(), 0f, 750f, 400f, 100f, 400f, 800f)
+        val visible =
+            relativeSnapshot(Snapshot(keyboardHeight = 300f), 0f, 750f, 400f, 100f, 400f, 800f)
+        val outside =
+            relativeSnapshot(Snapshot(keyboardHeight = 300f), 0f, 810f, 400f, 100f, 400f, 800f)
+        assertEquals(0f, hidden.keyboardHeight)
+        assertEquals(50f, visible.keyboardHeight)
+        assertEquals(0f, outside.keyboardHeight)
+    }
 }

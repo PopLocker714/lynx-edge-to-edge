@@ -15,8 +15,10 @@ Android lifecycle callbacks и pre-draw hooks работают на UI-пото�
 `LynxContext.getLynxView` и читает кеш. Инициализация модуля, refresh и команды баров уходят на UI.
 `refreshSafeArea` устанавливает lifecycle callbacks и идемпотентно подключает текущую Activity:
 наблюдение продолжается и без provider в manifest. Уничтожение удаляет hooks и состояние.
-Поиск новых view ограничен 240 pre-draw кадрами после attach/resume; добавив view позже,
-хост должен вызвать `refreshSafeArea`. Найденные view продолжают получать обновления геометрии.
+Поиск новых view ограничен 240 pre-draw кадрами после attach/resume. View, добавленный
+позже, может зарегистрироваться при инициализации модуля. Вызовите `refreshSafeArea`,
+чтобы повторно найти view без регистрации. Зарегистрированные view продолжают получать
+обновления геометрии.
 
 До layout Android заполняет каждый найденный view значениями его окна. Это предназначено для
 полноэкранного view Sparkling; embedded view получает точные значения после layout.

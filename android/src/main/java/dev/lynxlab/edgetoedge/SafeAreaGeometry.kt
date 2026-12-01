@@ -26,5 +26,8 @@ internal fun relativeSnapshot(
         right = (x + width - windowWidth + window.right).coerceIn(0f, width),
         bottom = (y + height - windowHeight + window.bottom).coerceIn(0f, height),
         left = (window.left - x).coerceIn(0f, width),
-        keyboardHeight = (y + height - windowHeight + window.keyboardHeight).coerceIn(0f, height),
+        keyboardHeight =
+            (
+                minOf(y + height, windowHeight) - maxOf(y, windowHeight - window.keyboardHeight)
+            ).coerceAtLeast(0f),
     )

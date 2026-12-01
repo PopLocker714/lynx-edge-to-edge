@@ -15,8 +15,9 @@ lock; delivery occurs after unlocking. `getSnapshot` resolves only `LynxContext.
 identity and reads this cache. Module initialization, refresh and bar commands hop to UI.
 `refreshSafeArea` installs lifecycle callbacks and idempotently attaches the current Activity,
 so observation continues without the manifest provider. Destruction removes its hooks/state.
-Discovery is bounded to 240 pre-draw frames after attachment/resume; a host adding a view later
-must call `refreshSafeArea`. Already discovered views keep receiving geometry updates.
+Discovery is bounded to 240 pre-draw frames after attachment/resume. A view added later
+can register when its module initializes. Call `refreshSafeArea` to rescan for views that
+have not registered. Registered views keep receiving geometry updates.
 
 Before layout, Android seeds each discovered view from its own window. This is intended for
 Sparkling's full-window view; embedded views become precise after layout. Unknown owners get

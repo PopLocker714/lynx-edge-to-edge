@@ -52,8 +52,8 @@ That does not prove whether an earlier visible zero-inset frame existed. iOS rec
 could not be retrieved after the tool's runner-ownership change. Neither result is a
 first-frame pass. Later simulator and CI results are recorded separately below.
 
-This follow-up changes only documentation. The hash above identifies the tested artifact;
-a repack containing these updated documents has a different hash and identical runtime.
+The hash above identifies the historical artifact. New candidates require their own
+source and artifact verification.
 
 ## Simulator and remote CI follow-up (2026-11-18)
 
@@ -90,3 +90,6 @@ support. In 0.x a breaking change increments minor. Deprecation and migration gu
 removal except emergency security decisions. Publication is manual and separate from merge/QA;
 it remains blocked pending the final version and QA receipt, passing release gates and
 verification of Trusted Publishing.
+
+The source-binding gate targets the pinned Sparkling 2.1.0-rc.36 / Lynx 3.9.0
+profile. For a new host, verify resolved versions in its separate candidate fixture.
