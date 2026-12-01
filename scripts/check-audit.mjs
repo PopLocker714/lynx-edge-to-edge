@@ -10,7 +10,7 @@ if (new Date() >= new Date('2026-12-17T00:00:00Z')) {
         'Audit exceptions expired; reassess GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249'
     )
 }
-const auditedLock = 'b95f49375a7229b3e193fbcb67c32562e28471b48971a8e666b6c65ed85c4fd5'
+const auditedLock = '7009012ee0c501a02ce9e5775ae934acce92937259f483807ee98f00d84a43a7'
 if (createHash('sha256').update(readFileSync('bun.lock')).digest('hex') !== auditedLock) {
     throw new Error('Dependency graph changed: reassess the two audit exceptions')
 }
