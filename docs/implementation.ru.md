@@ -13,6 +13,8 @@ Android lifecycle callbacks и pre-draw hooks работают на UI-пото�
 пересечение перекрытий окна с границами view, в dp. Чтение/запись кеша под коротким lock,
 доставка после освобождения. `getSnapshot` получает только identity через
 `LynxContext.getLynxView` и читает кеш. Инициализация модуля, refresh и команды баров уходят на UI.
+Координаты view считаются относительно decor view. Общий сдвиг окна при работе
+клавиатуры сокращается в расчёте инсетов.
 `refreshSafeArea` устанавливает lifecycle callbacks и идемпотентно подключает текущую Activity:
 наблюдение продолжается и без provider в manifest. Уничтожение удаляет hooks и состояние.
 Поиск новых view ограничен 240 pre-draw кадрами после attach/resume. View, добавленный

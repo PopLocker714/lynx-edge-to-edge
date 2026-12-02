@@ -296,6 +296,11 @@ object EdgeToEdge {
         if (force || budget > 0) collectLynxViews(decor, registered)
         if (budget > 0) scanBudget[activity] = budget - 1
         val density = activity.resources.displayMetrics.density
+        val position = IntArray(2)
+        // Android can pan both views for IME focus. Measure in the same space as the decor bounds.
+        decor.getLocationInWindow(position)
+        val decorX = position[0]
+        val decorY = position[1]
         for (view in registered.toList()) {
             // A view moved to another host is owned by that host's next scan.
             if (com.lynx.tasm.utils.ContextUtils
@@ -306,12 +311,11 @@ object EdgeToEdge {
             }
             val next =
                 if (view.width > 0 && view.height > 0 && view.isAttachedToWindow) {
-                    val position = IntArray(2)
                     view.getLocationInWindow(position)
                     relativeSnapshot(
                         windowSnapshot,
-                        position[0] / density,
-                        position[1] / density,
+                        (position[0] - decorX) / density,
+                        (position[1] - decorY) / density,
                         view.width / density,
                         view.height / density,
                         decor.width / density,

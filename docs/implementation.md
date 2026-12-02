@@ -13,6 +13,8 @@ to each Activity; each LynxView has its own immutable snapshot and generation. G
 window obstruction intersected with the view bounds, in dp. Cache reads/writes use a short
 lock; delivery occurs after unlocking. `getSnapshot` resolves only `LynxContext.getLynxView`
 identity and reads this cache. Module initialization, refresh and bar commands hop to UI.
+View coordinates are relative to the decor view so Android's IME panning cancels out
+when calculating per-view insets.
 `refreshSafeArea` installs lifecycle callbacks and idempotently attaches the current Activity,
 so observation continues without the manifest provider. Destruction removes its hooks/state.
 Discovery is bounded to 240 pre-draw frames after attachment/resume. A view added later
