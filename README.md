@@ -103,6 +103,8 @@ export function Screen() {
 
 `<SafeAreaView edges={['top', 'bottom']} mode="padding" avoidKeyboard>` applies the
 insets as padding or margin for you.
+On Android API 30+, set `android:windowSoftInputMode="adjustNothing"` on the host
+Activity when the component owns keyboard avoidance.
 
 ## API
 

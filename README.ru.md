@@ -104,6 +104,8 @@ export function Screen() {
 
 `<SafeAreaView edges={['top', 'bottom']} mode="padding" avoidKeyboard>` применяет инсеты
 как padding или margin за вас.
+На Android API 30+ задайте `android:windowSoftInputMode="adjustNothing"` для
+Activity хоста, если за отступ под клавиатуру отвечает компонент.
 
 ## API
 
