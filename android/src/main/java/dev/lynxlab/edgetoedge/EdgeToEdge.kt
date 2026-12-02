@@ -301,6 +301,7 @@ object EdgeToEdge {
         decor.getLocationInWindow(position)
         val decorX = position[0]
         val decorY = position[1]
+        val decorRoot = decor.rootView
         for (view in registered.toList()) {
             // A view moved to another host is owned by that host's next scan.
             if (com.lynx.tasm.utils.ContextUtils
@@ -312,10 +313,14 @@ object EdgeToEdge {
             val next =
                 if (view.width > 0 && view.height > 0 && view.isAttachedToWindow) {
                     view.getLocationInWindow(position)
+                    if (view.rootView === decorRoot) {
+                        position[0] -= decorX
+                        position[1] -= decorY
+                    }
                     relativeSnapshot(
                         windowSnapshot,
-                        (position[0] - decorX) / density,
-                        (position[1] - decorY) / density,
+                        position[0] / density,
+                        position[1] / density,
                         view.width / density,
                         view.height / density,
                         decor.width / density,
