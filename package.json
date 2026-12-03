@@ -1,6 +1,6 @@
 {
     "name": "@lynx-lab/edge-to-edge",
-    "version": "0.0.0-development",
+    "version": "0.1.0",
     "description": "Safe area insets, edge-to-edge window and system bars for Lynx, with per-view updates and CSS custom properties.",
     "license": "MIT",
     "author": "PopLocker714",
@@ -59,6 +59,7 @@
         "!android/src/test",
         "CONTRIBUTING.md",
         "CONTRIBUTING.ru.md",
+        "CHANGELOG.md",
         "docs",
         "THIRD_PARTY_NOTICES.md",
         "THIRD_PARTY_NOTICES.ru.md",
