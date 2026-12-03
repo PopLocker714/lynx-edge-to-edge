@@ -48,14 +48,8 @@ This root development patch is not shipped to or applied in consumer installatio
 must verify their own renderer/type profile. Both hoisted and isolated development layouts
 are checked with `skipLibCheck: false`. No dependency resolution or runtime byte changes.
 
-Compatible updates of this package's development graph leave GHSA-3g3m-2fjr-6pw4 (glob cancellation)
-and GHSA-g3hv-75wg-m249 (minimatch amplification), in development release tooling only. An attacker
-needs control over tooling glob/input; the native runtime ships neither dependency. Publishing is blocked.
-Actual npm 11.21.2 bundled versions were inspected, beyond the lockfile: glob13.0.6, minimatch10.2.5,
-brace-expansion5.0.12, postcss-selector-parser7.1.6, undici6.29.1, ip-address10.7.5.
-`check:audit` binds this exception to this package's bun.lock SHA256, these versions and expiry;
-new advisories are not ignored. Owner: Lynx Lab; review 2026-12-16, expires 2026-12-17.
-This is an exception, not a zero-vulnerability claim.
+Run `bun run check:audit` to audit the locked development and runtime dependencies.
+The release workflow audits the graph again immediately before publication.
 
 Android standalone exceptions (owner: Lynx Lab, review 2026-12-16): AndroidX core 1.13.1
 is pinned for compileSdk 34 host compatibility; only its GradleDependency hint is suppressed.
@@ -74,8 +68,7 @@ separate from behavior.
 Direct `release` and `prepublishOnly` remain blocked. The manual prepare → QA → publish
 workflow now preserves one immutable archive; see [Releasing](./docs/releasing.md).
 Choose SemVer explicitly and commit the final version/changelog before preparation.
-`release:dry-run` provides advisory analysis only. Complete source-bound QA and explicit
-manual publish approval are required; passing local checks does not authorize publication.
+Complete source-bound QA and explicit manual publish approval are required.
 
 The primary compiler is Xcode 27.2 locally and on the `xcode-27` GitHub image.
 The locked `ios-check` fixture uses

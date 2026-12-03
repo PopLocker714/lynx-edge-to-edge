@@ -48,14 +48,8 @@ check привязан к точной версии и SHA256 declaration. Пе�
 Hoisted и isolated development layouts проверены с `skipLibCheck: false`; разрешённые
 версии зависимостей и runtime bytes не меняются.
 
-После совместимого обновления своего dev graph остались GHSA-3g3m-2fjr-6pw4 (glob cancellation)
-и GHSA-g3hv-75wg-m249 (minimatch amplification), только dev release tooling. Злоумышленнику нужен
-контроль над glob/input tooling; native runtime dependency их не поставляет. Публикация заблокирована.
-Проверены реальные npm 11.21.2 bundled версии, а не только lock: glob13.0.6, minimatch10.2.5,
-brace-expansion5.0.12, postcss-selector-parser7.1.6, undici6.29.1, ip-address10.7.5.
-`check:audit` привязан к SHA256 собственного bun.lock, этим версиям и сроку; новые advisory не
-игнорируются. Владелец Lynx Lab; пересмотр 2026-12-16, истечение 2026-12-17. Это исключение,
-а не утверждение о нулевых уязвимостях.
+Команда `bun run check:audit` проверяет закреплённые версии зависимостей разработки и пакета.
+Релизный workflow повторяет аудит непосредственно перед публикацией.
 
 Исключения Android standalone (владелец Lynx Lab, пересмотр 2026-12-16): AndroidX core 1.13.1
 закреплён для host compileSdk 34; подавлен только его GradleDependency hint.
@@ -74,8 +68,7 @@ Conventional commits описывают change; форматирование о�
 Прямые `release` и `prepublishOnly` остаются заблокированы. Ручной workflow
 prepare → QA → publish сохраняет один неизменяемый архив; см. [порядок выпуска](./docs/releasing.ru.md).
 Выберите SemVer и закоммитьте финальные version/changelog до подготовки.
-`release:dry-run` — только рекомендательный анализ. Нужны полный source-bound QA и явный
-manual publish; успешные локальные checks сами по себе не разрешают публикацию.
+Для публикации требуются полный QA с привязкой к исходному коммиту и явный ручной запуск publish.
 
 Основной компилятор — Xcode 27.2 локально и в образе GitHub `xcode-27`.
 При сборке закреплённого `ios-check` fixture используется

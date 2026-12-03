@@ -78,8 +78,7 @@
         "format:native": "bun scripts/native-tools.mjs format",
         "check:android": "bun scripts/check-android.mjs",
         "check:ios": "bun scripts/check-ios.mjs",
-        "check:audit": "bun scripts/check-audit.mjs",
-        "release:dry-run": "semantic-release --dry-run",
+        "check:audit": "bun audit",
         "check:types-compat": "bun scripts/check-types-compat.mjs",
         "test:tooling": "bun test scripts/consumer/*.test.mjs",
         "check:consumer": "bun scripts/check-consumer.mjs",
@@ -102,16 +101,14 @@
         }
     },
     "devDependencies": {
+        "@actions/core": "3.0.1",
         "@biomejs/biome": "2.5.9",
         "@lynx-js/react": "0.125.0",
         "@lynx-js/types": "4.2.1",
-        "@semantic-release/changelog": "^6.0.3",
-        "@semantic-release/git": "^10.0.1",
         "@types/node": "26.6.6",
         "@types/react": "18.3.28",
-        "conventional-changelog-conventionalcommits": "^9.3.1",
+        "libnpmpublish": "12.0.1",
         "preact": "npm:@lynx-js/internal-preact@10.29.1-20260519060144-e6da44c",
-        "semantic-release": "^25.0.9",
         "typescript": "5.9.3",
         "vitest": "4.1.12"
     },
