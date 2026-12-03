@@ -25,7 +25,10 @@ Safe area insets, edge-to-edge window and system bars for [Lynx](https://lynxjs.
 |---|---|
 | Sparkling 2.1.0-rc.36 / Lynx 3.9 / ReactLynx 0.125 / Rsbuild 2 | Debug/Release and native geometry checked; scenario limits below |
 | Historical ReactLynx 0.116 / Rsbuild 1 | Historical evidence only |
-| Other Lynx hosts / minimum OS | Unverified |
+| Other Lynx hosts | Unverified |
+
+The package declares Android 6 (API 23) and iOS 12 as minimum versions.
+Runtime verification on Android 6 and iOS 12 remains pending for 0.1.0.
 
 ## Purpose
 

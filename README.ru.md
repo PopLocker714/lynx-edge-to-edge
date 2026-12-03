@@ -25,7 +25,10 @@ Safe area, инсеты, edge-to-edge и системные бары для [Lyn
 |---|---|
 | Sparkling 2.1.0-rc.36 / Lynx 3.9 / ReactLynx 0.125 / Rsbuild 2 | Debug/Release и native geometry проверены; границы сценариев ниже |
 | Исторический ReactLynx 0.116 / Rsbuild 1 | Только прежние evidence |
-| Другие Lynx host / minimum OS | Не проверены |
+| Другие хосты Lynx | Не проверены |
+
+Пакет объявляет Android 6 (API 23) и iOS 12 минимальными версиями ОС.
+Проверка работы версии 0.1.0 на Android 6 и iOS 12 ещё предстоит.
 
 ## Назначение
 
