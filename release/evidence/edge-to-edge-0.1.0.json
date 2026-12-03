@@ -1,0 +1,185 @@
+{
+    "candidate": {
+        "schemaVersion": 1,
+        "name": "@lynx-lab/edge-to-edge",
+        "version": "0.1.0",
+        "sourceCommit": "87982d0638ebaee77ba3597ac9a1b2a27882e5ba",
+        "sha256": "c382813447e146140df7c29465a17a6c1ec340c7e6b5f00cddc82299dfbb50f4",
+        "policySha256": "13e7a9be456b68e1cf4fff2909a01e1bf15f4f199c9379db96e07cf588f79719",
+        "prepareRunId": "47104110519",
+        "repository": "PopLocker714/lynx-edge-to-edge"
+    },
+    "testedArchive": {
+        "sourceCommit": "905ae0a603f3bc99b54eff66311eae6841fab510",
+        "prepareRunId": "47096758238",
+        "sha256": "6348c2863da69f3d9418d0e13ccfd6e898b6facccdef96e637f55261d8898d32"
+    },
+    "archiveComparison": {
+        "memberCount": 78,
+        "unchangedMembers": 76,
+        "changedMembers": {
+            "package/README.md": {
+                "tested": "0bfcfa25dc74c4254c215265ef358e4d8b65a9f4c6ddf11981bc52eedd7a834e",
+                "candidate": "fefe4b6af6cf2c7336c43a7d2a13a0be724df430d365222b74e728b5bc779970"
+            },
+            "package/README.ru.md": {
+                "tested": "a1b38e327408a3c7a93b957728f582d3d41ba957f728acf01c09eab128d2b23e",
+                "candidate": "13353f33b6a16765f6748bd83829bc3e257e032099f0d5256b02b86c3525d35a"
+            }
+        },
+        "conclusion": "Readme-only package change. Native code, JavaScript, declarations, package metadata and modes are identical."
+    },
+    "fixture": {
+        "sourceCommit": "914eb82a63a8752e602b29e48e0f97eba9626382",
+        "sparkling": "2.1.0-rc.36",
+        "lynx": "3.9.0",
+        "reactLynx": "0.125.0",
+        "rsbuild": "2.1.10"
+    },
+    "buildIdentities": {
+        "androidDebugApkSha256": "0334909efd72e750241fe1277e95046145912a66961b53065f62f125ba754f3c",
+        "androidReleaseR8ApkSha256": "8d73a3a0fd44a3447d1ff9fed2f096352974f3a3094491ab8c92fb62edfc952d",
+        "iosDebugSignedExecutableSha256": "ebc093f317e73ac0b3aceca53c6088206690c78991fbb3b05fd05ca34c49f8be",
+        "iosDebugSignedDylibSha256": "10cb3d18e16e92ffdd9e34a612627a4db957c7dd64aaf5bd73f0af1f27a4af30",
+        "iosReleaseSignedExecutableSha256": "25935deaac8aeca4b70f4c86a8b59a3bab5f94eb9a27c23eb201d48b3d44df74",
+        "iosLynxBundleSha256": "caed1a4cbf0e7f8e40e00868b71f013e811d3d23f76ad38e8496822ae09ecc94",
+        "iosSimulatorReleaseExecutableSha256": "6d0674694b110ccd61e56292bf19fea0636832759743e9f7aafaf0cdf38335d1"
+    },
+    "nativeBindings": {
+        "profile": "sparkling-2.1.0-rc.36-lynx-3.9.0",
+        "jsProfile": {
+            "@lynx-js/react": "0.125.0",
+            "@lynx-js/types": "4.2.1"
+        },
+        "testedArchiveSha256": "6348c2863da69f3d9418d0e13ccfd6e898b6facccdef96e637f55261d8898d32",
+        "runtime": {
+            "Debug": {
+                "org.lynxsdk.lynx:lynx": "3.9.0",
+                "com.tiktok.sparkling:sparkling": "2.1.0-rc.36"
+            },
+            "Release": {
+                "com.tiktok.sparkling:sparkling": "2.1.0-rc.36",
+                "org.lynxsdk.lynx:lynx": "3.9.0"
+            }
+        },
+        "androidBindingArtifactSha256": [
+            "0aafcd4499956c4942bad4494ac3f254549e53e1164bab2ab83f8156cab320ae",
+            "4c9bbe9f46fee010561cfc39e3f66c3a4054d1ee68444847b205444215163cfd",
+            "68b46ffb4300f8e6a031bc85dc97232a9721356e0475e52c4004a02332d5560a",
+            "a406427b643f5e53233a5967668b7860d44820cb1197a36f50f6bf47170540ae",
+            "18b43d9d15b51c82de191af86148294671559ca2fbe092be6eb58460058ce981",
+            "62217328173343d7a0f6b74f16a161c6e74ac348ba284e891a203ab66afdd80d",
+            "62217328173343d7a0f6b74f16a161c6e74ac348ba284e891a203ab66afdd80d"
+        ],
+        "iosBindingArtifactSha256": [
+            "36540faf45ee7873aa9a9abd2c70da308b5032b20bd82a383b2c750024fc9182",
+            "855173cfa332b2c78721cbade13d6b74d80c7c9a5da2a41548928c495a9209ce",
+            "1036554afd76d537944b13acc7badb6f77584d0c48f3690f2478797202b72b7a",
+            "5d3c64448a4caf6debd513fca10592c0a9ee8812b052a64ebef0870912ba05ca",
+            "fe5cbb01c3860357db96113e27fa4a9f3f5146f35b44b60bbbd0dc8c36a33108",
+            "dcf7e508ba11915cf42fcdadf91d7dc56d1de6ce5f1c2aed3747061ad2d526d5",
+            "50d80a5e4c8f8ae1d274f785184a0c739471145405d5ef4dfd88f8cbc61b3e4c",
+            "c3c9fac8d3d2651d0ff4a20c7d3af0482ad2bbffaf538f1b6fe3b33f98efda6f",
+            "bb423b179d97b51f22edc0978dec3e7110920a46c971eeef598f558d5e214550",
+            "7c359a168d916a152834a52d815b0c58e31a0248f4653b6da49770be6c67333e",
+            "0b3e1fcf5c0efd996938edb7489ff3d7647814cf4f3b08300269223433b0ac4f",
+            "0b3e1fcf5c0efd996938edb7489ff3d7647814cf4f3b08300269223433b0ac4f",
+            "80cc50152c0f4344c4e71da31dd6dedc74eeba27b72aaf24930508a8cead8236",
+            "80cc50152c0f4344c4e71da31dd6dedc74eeba27b72aaf24930508a8cead8236",
+            "29e8b6ff232dbc75ddf02487c72676b90c1758ee709f1c285e0f3c0f7f20c699",
+            "29e8b6ff232dbc75ddf02487c72676b90c1758ee709f1c285e0f3c0f7f20c699",
+            "3e940abbd5620ac214c11af27ab17e58521d58d83b07dd24eb8b1a88b1599dee",
+            "3e940abbd5620ac214c11af27ab17e58521d58d83b07dd24eb8b1a88b1599dee"
+        ]
+    },
+    "deviceQA": {
+        "native-source-bindings": "Pass: frozen install from the exact archive, Android Debug/Release registry, Pods and generated Swift registration.",
+        "android-debug": "Pass: Android 16 AVD, exact Debug APK installed and instrumented.",
+        "android-release-r8": "Pass: minifyReleaseWithR8 ran and APK rendered on Pixel 9 / Android 17 and Android 16 AVD.",
+        "ios-debug": "Pass: signed Debug opened on iPhone 11 / iOS 18.4.1 and returned EDGE GEOMETRY PASS.",
+        "ios-release": "Pass: signed Release opened on iPhone 11 / iOS 18.4.1 and reported 48/34 pt top/bottom insets.",
+        "edge-first-visible-frame-android": "Pass for one recorded Pixel 9 / Android 17 cold start: the first app content appeared at 1.739889 s during splash fade. Initial globalProps generation 1 used top 65.9 and bottom 24 dp, matching the settled frame.",
+        "edge-first-visible-frame-ios": {
+            "simulator": "Pass on iPhone 18 Pro / iOS 27 / Release: first recorded new content had globalProps generation 1 and top 62 / bottom 34 pt on 3 of 3 cold starts; no transient zero inset in observed frames.",
+            "transitionSamplingGapsMs": [101.667, 18.334, 8.333],
+            "physical": {
+                "device": "iPhone 11",
+                "os": "iOS 18.4.1",
+                "configuration": "Previously installed signed Release probe",
+                "captureMethod": "USB iPhone screen feed, AVFoundation, H.264, 828x1792, nominal 60 fps",
+                "scenario": "Start from Keyboard form, terminate and relaunch the probe, compare the earliest visible Edge panel frame with settled insets.",
+                "capturedColdStartsPassed": 3,
+                "samples": [
+                    {
+                        "firstContentFrameZeroBased": 112,
+                        "firstContentPtsSeconds": 1.96935,
+                        "previousPtsSeconds": 1.952683,
+                        "gapMilliseconds": 16.667,
+                        "firstContentInsetsPt": {
+                            "top": 48,
+                            "right": 0,
+                            "bottom": 34,
+                            "left": 0
+                        },
+                        "firstContentGlobalPropsGeneration": 1,
+                        "archiveFixtureCrop": "edge-0.1.0-iphone-first-frame-1.png"
+                    },
+                    {
+                        "firstContentFrameZeroBased": 129,
+                        "firstContentPtsSeconds": 2.183217,
+                        "previousPtsSeconds": 2.16655,
+                        "gapMilliseconds": 16.667,
+                        "firstContentInsetsPt": {
+                            "top": 48,
+                            "right": 0,
+                            "bottom": 34,
+                            "left": 0
+                        },
+                        "firstContentGlobalPropsGeneration": 1,
+                        "archiveFixtureCrop": "edge-0.1.0-iphone-first-frame-2.png"
+                    },
+                    {
+                        "firstContentFrameZeroBased": 102,
+                        "firstContentPtsSeconds": 1.7499,
+                        "previousPtsSeconds": 1.733233,
+                        "gapMilliseconds": 16.667,
+                        "firstContentInsetsPt": {
+                            "top": 48,
+                            "right": 0,
+                            "bottom": 34,
+                            "left": 0
+                        },
+                        "firstContentGlobalPropsGeneration": 1,
+                        "archiveFixtureCrop": "edge-0.1.0-iphone-first-frame-3.png"
+                    }
+                ],
+                "scope": "The stored frame crops contain only the probe view. The earlier capture with a gap around relaunch is superseded by these continuous recordings."
+            }
+        },
+        "edge-rotation-android-release": "Pass on physical Pixel 9 / Android 17 and Android 16 AVD. The Pixel round trip reported top/left 65.9/0 \u2192 24/65.9 \u2192 65.9/0 dp, and bottom stayed 24 dp.",
+        "edge-keyboard-ios-release": "Pass: iPhone 11 / iOS 18.4.1 reported IME 346/209 pt and bottom inset 34/21 pt in portrait/landscape, both text values survived rotation, IME returned to zero, and Submit reached Submitted 1.",
+        "edge-multiview-late-owner": "Pass: Android 16 instrumentation returned OK (1 test) after owner discovery budget reached zero. iPhone 11 native probe checked unattached, full, embedded and after-notification geometry against UIKit and globalProps.",
+        "edge-bars-resume-android": "Pass on physical Pixel 9 / Android 17 and Android 16 AVD. On Pixel, dark icons and hidden bars survived separate Home \u2192 foreground cycles. Showing bars restored the 24 dp navigation inset; light icon style was restored.",
+        "minimum-os-disclosure-0.1.0": "Maintainer approved deferring runtime verification on Android 6 (API 23) and iOS 12. Source 87982d0 includes the explicit disclosure in both package READMEs. Android 16/17 and iOS 18.4.1 runtime tests do not cover those OS versions."
+    },
+    "androidPhysicalRecheck": {
+        "device": "Pixel 9",
+        "os": "Android 17",
+        "installedApkSha256": "8d73a3a0fd44a3447d1ff9fed2f096352974f3a3094491ab8c92fb62edfc952d"
+    },
+    "androidKeyboard": {
+        "status": "pass",
+        "imeHeightDp": [0, 367.6, 0, 367.6, 0],
+        "topInsetDp": 65.9,
+        "bottomInsetDp": 24,
+        "observations": "Both focused fields and Submit stayed visible, typed text survived dismissal, and the form reached Submitted 1. The event history shows the baseline top inset through both keyboard cycles."
+    },
+    "independentReview": {
+        "scope": "Read-only review of the official runtime artifact, source and manifest, fixture archive identity and release gate. The release archive changes only the two README files and source-pinned disclosure policy.",
+        "findingsAndResolutions": [
+            "The original minimum-platform checks could not be claimed from the Sparkling consumer matrix. The maintainer approved the 0.1.0 disclosure and re-prepare.",
+            "The package must exist before Trusted Publishing can be configured. This is separate from the QA receipt."
+        ],
+        "githubRuns": ["47096758238", "47104110519"]
+    }
+}
