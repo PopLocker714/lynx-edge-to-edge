@@ -140,6 +140,13 @@ Place custom transforms on a child. The container owns its vertical displacement
 and `progress` (0 hidden, 1 fully open). `appliedBottomInset` only reduces the shift;
 pass the bottom space already reserved by your layout. Apply keyboard avoidance once.
 
+On Android API 30+, the native panel updates during the system IME animation callback.
+On iOS 15+, its display link requests the attached screen’s maximum refresh rate while
+tracking motion and pauses at rest. For ProMotion iPhones, enable the Boolean
+`CADisableMinimumFrameDurationOnPhone` in the **application** Info.plist. UIKit chooses
+the effective cadence according to the screen, power and thermal conditions. Background
+JS events report geometry changes and are unsuitable for measuring presented FPS.
+
 ## API
 
 ### `@lynx-lab/edge-to-edge/react`

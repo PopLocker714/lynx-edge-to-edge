@@ -141,7 +141,23 @@ LYNX_PROP_SETTER("applied-bottom-inset", setAppliedBottomInset, CGFloat) {
             [_marker.leadingAnchor constraintEqualToAnchor:_guideHost.leadingAnchor],
             [_marker.widthAnchor constraintEqualToConstant:1],
         ]];
-        _link = [CADisplayLink displayLinkWithTarget:_marker selector:@selector(tick:)];
+        UIWindow *window = self.view.window;
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 270000
+        if (@available(iOS 27.0, *)) {
+            _link = [window.windowScene displayLinkWithTarget:_marker selector:@selector(tick:)];
+        } else
+#endif
+        {
+            _link = [window.screen displayLinkWithTarget:_marker selector:@selector(tick:)];
+        }
+        if (!_link)
+            _link = [CADisplayLink displayLinkWithTarget:_marker selector:@selector(tick:)];
+        // Match the attached screen while tracking; UIKit may select a lower cadence.
+        NSInteger maximumFPS = window.screen.maximumFramesPerSecond;
+        if (maximumFPS > 0) {
+            _link.preferredFrameRateRange =
+                CAFrameRateRangeMake(MIN(30, maximumFPS), maximumFPS, maximumFPS);
+        }
         [_link addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
         [NSNotificationCenter.defaultCenter addObserver:self
                                                selector:@selector(keyboardDidSettle:)
