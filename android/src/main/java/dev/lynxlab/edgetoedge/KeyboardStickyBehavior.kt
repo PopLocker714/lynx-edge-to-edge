@@ -1,0 +1,175 @@
+package dev.lynxlab.edgetoedge
+
+import android.content.Context
+import android.view.ViewTreeObserver
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsAnimationCompat
+import androidx.core.view.WindowInsetsCompat
+import com.lynx.tasm.LynxView
+import com.lynx.tasm.behavior.Behavior
+import com.lynx.tasm.behavior.LynxBehavior
+import com.lynx.tasm.behavior.LynxContext
+import com.lynx.tasm.behavior.LynxProp
+import com.lynx.tasm.behavior.ui.view.AndroidView
+import com.lynx.tasm.behavior.ui.view.UIView
+import com.lynx.tasm.event.EventsListener
+import com.lynx.tasm.event.LynxDetailEvent
+
+/** Register with the host's LynxViewBuilder before building the LynxView. */
+class KeyboardStickyBehavior : Behavior("lynx-keyboard-sticky-view") {
+    override fun createUI(context: LynxContext): UIView = KeyboardStickyUI(context)
+}
+
+@LynxBehavior(tagName = ["lynx-keyboard-sticky-view"])
+class KeyboardStickyUI(
+    private val owner: LynxContext,
+) : UIView(owner) {
+    override fun onCreateView(context: Context): AndroidView =
+        KeyboardStickyContainer(context, { owner.lynxView }) { height, progress ->
+            if (events?.containsKey("keyboardmotion") == true) {
+                owner.eventEmitter?.sendCustomEvent(
+                    LynxDetailEvent(
+                        sign,
+                        "keyboardmotion",
+                        mapOf(
+                            "height" to height,
+                            "progress" to progress,
+                        ),
+                    ),
+                )
+            }
+        }
+
+    override fun setEvents(listeners: MutableMap<String, EventsListener>?) {
+        val added =
+            events?.containsKey("keyboardmotion") != true &&
+                listeners?.containsKey("keyboardmotion") == true
+        super.setEvents(listeners)
+        if (added) (view as? KeyboardStickyContainer)?.emitLastMotion()
+    }
+
+    @LynxProp(name = "applied-bottom-inset")
+    fun setAppliedBottomInset(inset: Float) {
+        (view as KeyboardStickyContainer).appliedInset = inset
+    }
+}
+
+private class KeyboardStickyContainer(
+    context: Context,
+    private val hostView: () -> LynxView?,
+    private val onMotion: (Float, Float) -> Unit,
+) : AndroidView(context) {
+    private val ime = WindowInsetsCompat.Type.ime()
+    private val position = IntArray(2)
+    private var activeAnimation: WindowInsetsAnimationCompat? = null
+    private var openExtent = 0
+    private var lastHeight = Float.NaN
+    private var lastProgress = Float.NaN
+    private val layoutListener = ViewTreeObserver.OnGlobalLayoutListener { syncSettledInsets() }
+
+    var appliedInset = 0f
+        set(value) {
+            field = if (value.isFinite()) value.coerceAtLeast(0f) else 0f
+            if (lastHeight.isFinite()) applyTranslation(lastHeight)
+        }
+
+    private val animationCallback =
+        object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
+            override fun onPrepare(animation: WindowInsetsAnimationCompat) {
+                if (animation.typeMask and ime != 0) activeAnimation = animation
+            }
+
+            override fun onStart(
+                animation: WindowInsetsAnimationCompat,
+                bounds: WindowInsetsAnimationCompat.BoundsCompat,
+            ): WindowInsetsAnimationCompat.BoundsCompat {
+                if (animation.typeMask and ime != 0) {
+                    activeAnimation = animation
+                    openExtent = bounds.upperBound.bottom
+                }
+                return bounds
+            }
+
+            override fun onProgress(
+                insets: WindowInsetsCompat,
+                runningAnimations: MutableList<WindowInsetsAnimationCompat>,
+            ): WindowInsetsCompat {
+                if (activeAnimation != null) updateMotion(insets, openExtent)
+                return insets
+            }
+
+            override fun onEnd(animation: WindowInsetsAnimationCompat) {
+                if (activeAnimation === animation) {
+                    activeAnimation = null
+                    syncSettledInsets()
+                }
+            }
+        }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        ViewCompat.setWindowInsetsAnimationCallback(this, animationCallback)
+        ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
+            if (activeAnimation == null) updateMotion(insets, 0)
+            insets
+        }
+        viewTreeObserver.addOnGlobalLayoutListener(layoutListener)
+        syncSettledInsets()
+        ViewCompat.requestApplyInsets(this)
+    }
+
+    override fun onDetachedFromWindow() {
+        viewTreeObserver.removeOnGlobalLayoutListener(layoutListener)
+        ViewCompat.setOnApplyWindowInsetsListener(this, null)
+        ViewCompat.setWindowInsetsAnimationCallback(this, null)
+        activeAnimation = null
+        lastHeight = Float.NaN
+        lastProgress = Float.NaN
+        translationY = 0f
+        super.onDetachedFromWindow()
+    }
+
+    private fun syncSettledInsets() {
+        if (activeAnimation != null) return
+        ViewCompat.getRootWindowInsets(this)?.let { updateMotion(it, 0) }
+    }
+
+    private fun updateMotion(
+        insets: WindowInsetsCompat,
+        extent: Int,
+    ) {
+        val host = hostView() ?: return
+        val root = rootView
+        if (host.height == 0 || host.rootView !== root) return
+        root.getLocationInWindow(position)
+        val rootY = position[1]
+        host.getLocationInWindow(position)
+        val y = (position[1] - rootY).toFloat()
+        val hostHeight = host.height.toFloat()
+        val windowHeight = root.height.toFloat()
+        val heightPx =
+            keyboardOverlap(y, hostHeight, windowHeight, insets.getInsets(ime).bottom.toFloat())
+        val openPx = keyboardOverlap(y, hostHeight, windowHeight, extent.toFloat())
+        val height = heightPx / resources.displayMetrics.density
+        val progress =
+            when {
+                heightPx == 0f -> 0f
+                openPx == 0f -> 1f
+                else -> (heightPx / openPx).coerceIn(0f, 1f)
+            }
+        applyTranslation(height)
+        if (lastHeight != height || lastProgress != progress) {
+            lastHeight = height
+            lastProgress = progress
+            onMotion(height, progress)
+        }
+    }
+
+    fun emitLastMotion() {
+        if (isAttachedToWindow && lastHeight.isFinite()) onMotion(lastHeight, lastProgress)
+    }
+
+    private fun applyTranslation(height: Float) {
+        translationY = -(height - appliedInset).coerceAtLeast(0f) * resources.displayMetrics.density
+    }
+}

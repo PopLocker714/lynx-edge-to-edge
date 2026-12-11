@@ -109,6 +109,37 @@ insets as padding or margin for you.
 On Android API 30+, set `android:windowSoftInputMode="adjustNothing"` on the host
 Activity when the component owns keyboard avoidance.
 
+### KeyboardStickyView (development)
+
+Use this container for a composer anchored at the bottom of a full-height Lynx surface.
+On Android register `KeyboardStickyBehavior()` on a manual LynxViewBuilder and use
+`adjustNothing`. iOS registers the element when the pod is linked. The component
+tracks a docked keyboard on iOS 15+ and Android API 30+. On iOS 12–14 it renders
+a stationary container. Geometry at the safe-area boundary on iOS 15–16 and
+older Android versions has not been verified.
+
+```tsx
+import { KeyboardStickyView, useSafeAreaInsets } from '@lynx-lab/edge-to-edge/react'
+
+export function Composer() {
+    const { bottom } = useSafeAreaInsets()
+    return (
+        <KeyboardStickyView
+            style={`position:absolute;bottom:${bottom}px;left:0;right:0;height:56px;`}
+            appliedBottomInset={bottom}
+        >
+            <input placeholder="Message" />
+        </KeyboardStickyView>
+    )
+}
+```
+
+Keep the panel under a full-height parent so clipping and hit testing include its travel.
+Place custom transforms on a child. The container owns its vertical displacement.
+`bindkeyboardmotion` exposes `event.detail.height` (current viewport overlap in dp/pt)
+and `progress` (0 hidden, 1 fully open). `appliedBottomInset` only reduces the shift;
+pass the bottom space already reserved by your layout. Apply keyboard avoidance once.
+
 ## API
 
 ### `@lynx-lab/edge-to-edge/react`

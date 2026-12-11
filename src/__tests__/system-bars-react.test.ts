@@ -12,6 +12,7 @@ const hooks = vi.hoisted(() => ({
 vi.mock('@lynx-js/react/jsx-dev-runtime', () => ({ jsxDEV: vi.fn() }))
 vi.mock('@lynx-js/react/jsx-runtime', () => ({ jsx: vi.fn(), jsxs: vi.fn() }))
 vi.mock('@lynx-js/react', () => ({
+    forwardRef: vi.fn(),
     useRef: () => hooks.reference,
     useEffect: (effect: () => undefined | (() => void)) => hooks.effects.push(effect),
 }))

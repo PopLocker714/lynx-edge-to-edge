@@ -25,4 +25,19 @@ execFileSync(
     { stdio: 'inherit' }
 )
 execFileSync('artifacts/ios/state-store-tests', [], { stdio: 'inherit' })
+execFileSync(
+    'xcrun',
+    [
+        'clang',
+        '-Wall',
+        '-Wextra',
+        '-Werror',
+        '-Iios/src',
+        'test/native-ios/keyboard-motion.m',
+        '-o',
+        'artifacts/ios/keyboard-motion-tests',
+    ],
+    { stdio: 'inherit' }
+)
+execFileSync('artifacts/ios/keyboard-motion-tests', [], { stdio: 'inherit' })
 console.log('macOS deterministic store tests use UIKit/Lynx adapters; this is not iOS device QA')

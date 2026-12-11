@@ -9,6 +9,7 @@ const ktlintHash = '5f3de4ee4014137b05c72ed68eb46fe686aeb11fbdef27faf77f55d51c1b
 const clangFormatVersion = '21.1.8'
 const kotlinFiles = [
     'android/build.gradle.kts',
+    'android/src/main/java/dev/lynxlab/edgetoedge/KeyboardStickyBehavior.kt',
     'android/src/main/java/dev/lynxlab/edgetoedge/LynxEdgeToEdgeModule.kt',
     'android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaStore.kt',
     'android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdge.kt',
@@ -23,6 +24,9 @@ const kotlinFiles = [
 const objcFiles = [
     'ios/src/LynxEdgeToEdgeModule.m',
     'ios/src/LEESafeAreaStore.h',
+    'ios/src/LEEKeyboardStickyView.m',
+    'ios/src/LEEKeyboardMotionState.h',
+    'test/native-ios/keyboard-motion.m',
     'ios/src/LynxEdgeToEdgeModule.h',
     'ios/src/LEESafeAreaStore.m',
     'test/native-ios/safe-area-store.m',

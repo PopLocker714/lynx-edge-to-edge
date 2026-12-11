@@ -110,6 +110,37 @@ export function Screen() {
 На Android API 30+ задайте `android:windowSoftInputMode="adjustNothing"` для
 Activity хоста, если за отступ под клавиатуру отвечает компонент.
 
+### KeyboardStickyView (в разработке)
+
+Компонент привязывает панель ввода к нижнему краю полноэкранной LynxView.
+При ручной настройке Android зарегистрируйте `KeyboardStickyBehavior()` в
+LynxViewBuilder и задайте `adjustNothing`. На iOS элемент регистрируется при
+линковке pod. Целевые платформы для движения вслед за пристыкованной клавиатурой —
+iOS 15+ и Android API 30+. На iOS 12–14 контейнер неподвижен. Геометрия на
+границе safe area в iOS 15–16 и поведение старых Android ещё требуют проверки.
+
+```tsx
+import { KeyboardStickyView, useSafeAreaInsets } from '@lynx-lab/edge-to-edge/react'
+
+export function Composer() {
+    const { bottom } = useSafeAreaInsets()
+    return (
+        <KeyboardStickyView
+            style={`position:absolute;bottom:${bottom}px;left:0;right:0;height:56px;`}
+            appliedBottomInset={bottom}
+        >
+            <input placeholder="Message" />
+        </KeyboardStickyView>
+    )
+}
+```
+
+Полноэкранный родитель оставляет место для движения и касаний. Пользовательские
+transform задавайте дочернему элементу. Вертикальным сдвигом контейнера управляет
+библиотека. В `bindkeyboardmotion` доступны `event.detail.height` (текущее перекрытие
+LynxView в dp/pt) и `progress` (0 — скрыта, 1 — открыта). В `appliedBottomInset`
+передавайте уже зарезервированный нижний отступ. За подъём панели должен отвечать один компонент.
+
 ## API
 
 ### `@lynx-lab/edge-to-edge/react`
