@@ -15,6 +15,8 @@ const kotlinFiles = [
     'LynxEdgeToEdgeModule.kt',
     'SafeAreaStore.kt',
     'SafeAreaGeometry.kt',
+    'ImeCorrection.kt',
+    'KeyboardStickyBehavior.kt',
     'EdgeToEdge.kt',
     'EdgeToEdgeInitProvider.kt',
 ]

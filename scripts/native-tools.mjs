@@ -15,9 +15,11 @@ const kotlinFiles = [
     'android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdge.kt',
     'android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdgeInitProvider.kt',
     'android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaGeometry.kt',
+    'android/src/main/java/dev/lynxlab/edgetoedge/ImeCorrection.kt',
     'android/src/test/java/com/lynx/tasm/LynxView.kt',
     'android/src/test/java/com/lynx/react/bridge/JavaOnlyMap.kt',
     'android/src/test/java/dev/lynxlab/edgetoedge/SafeAreaGeometryTest.kt',
+    'android/src/test/java/dev/lynxlab/edgetoedge/ImeCorrectionTest.kt',
     'android/src/test/java/dev/lynxlab/edgetoedge/SafeAreaStoreTest.kt',
     'android-check/settings.gradle.kts',
 ]

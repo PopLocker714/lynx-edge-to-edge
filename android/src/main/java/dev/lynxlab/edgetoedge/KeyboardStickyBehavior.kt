@@ -1,7 +1,9 @@
 package dev.lynxlab.edgetoedge
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.view.ViewTreeObserver
+import android.view.animation.DecelerateInterpolator
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsAnimationCompat
 import androidx.core.view.WindowInsetsCompat
@@ -54,6 +56,8 @@ class KeyboardStickyUI(
     }
 }
 
+// Lynx supplies the host and event sink programmatically. XML inflation is unsupported.
+@android.annotation.SuppressLint("ViewConstructor")
 private class KeyboardStickyContainer(
     context: Context,
     private val hostView: () -> LynxView?,
@@ -63,6 +67,9 @@ private class KeyboardStickyContainer(
     private val position = IntArray(2)
     private var activeAnimation: WindowInsetsAnimationCompat? = null
     private var openExtent = 0
+    private val correction = ImeCorrection()
+    private val finishFrame = Runnable { correction.finishFrame() }
+    private var animator: ValueAnimator? = null
     private var lastHeight = Float.NaN
     private var lastProgress = Float.NaN
     private val layoutListener = ViewTreeObserver.OnGlobalLayoutListener { syncSettledInsets() }
@@ -76,7 +83,12 @@ private class KeyboardStickyContainer(
     private val animationCallback =
         object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
             override fun onPrepare(animation: WindowInsetsAnimationCompat) {
-                if (animation.typeMask and ime != 0) activeAnimation = animation
+                if (animation.typeMask and ime != 0) {
+                    val interruptedHeight = if (animator != null) lastHeight else Float.NaN
+                    cancelCorrection()
+                    correction.beginAnimation(interruptedHeight)
+                    activeAnimation = animation
+                }
             }
 
             override fun onStart(
@@ -101,6 +113,8 @@ private class KeyboardStickyContainer(
             override fun onEnd(animation: WindowInsetsAnimationCompat) {
                 if (activeAnimation === animation) {
                     activeAnimation = null
+                    correction.endAnimation(openExtent)
+                    postOnAnimation(finishFrame)
                     syncSettledInsets()
                 }
             }
@@ -119,6 +133,7 @@ private class KeyboardStickyContainer(
     }
 
     override fun onDetachedFromWindow() {
+        cancelCorrection()
         viewTreeObserver.removeOnGlobalLayoutListener(layoutListener)
         ViewCompat.setOnApplyWindowInsetsListener(this, null)
         ViewCompat.setWindowInsetsAnimationCallback(this, null)
@@ -147,8 +162,8 @@ private class KeyboardStickyContainer(
         val y = (position[1] - rootY).toFloat()
         val hostHeight = host.height.toFloat()
         val windowHeight = root.height.toFloat()
-        val heightPx =
-            keyboardOverlap(y, hostHeight, windowHeight, insets.getInsets(ime).bottom.toFloat())
+        val bottom = insets.getInsets(ime).bottom
+        val heightPx = keyboardOverlap(y, hostHeight, windowHeight, bottom.toFloat())
         val openPx = keyboardOverlap(y, hostHeight, windowHeight, extent.toFloat())
         val height = heightPx / resources.displayMetrics.density
         val progress =
@@ -157,6 +172,58 @@ private class KeyboardStickyContainer(
                 openPx == 0f -> 1f
                 else -> (heightPx / openPx).coerceIn(0f, 1f)
             }
+        if (activeAnimation != null) {
+            val displayed = correction.recordFrame(bottom, height, progress)
+            renderMotion(displayed, progress)
+            return
+        }
+        when (correction.settle(bottom, height, lastHeight)) {
+            ImeCorrection.Action.KEEP -> return
+            ImeCorrection.Action.ANIMATE -> {
+                animateCorrection(height)
+                return
+            }
+            ImeCorrection.Action.APPLY -> {
+                animator?.cancel()
+                animator = null
+            }
+        }
+        renderMotion(height, progress)
+    }
+
+    private fun animateCorrection(target: Float) {
+        animator?.cancel()
+        if (android.os.Build.VERSION.SDK_INT >= 26 && !ValueAnimator.areAnimatorsEnabled()) {
+            correction.complete()
+            renderMotion(target, 1f)
+            return
+        }
+        val animation = ValueAnimator.ofFloat(lastHeight, target)
+        animator = animation
+        animation.duration = 160L
+        animation.interpolator = DecelerateInterpolator()
+        animation.addUpdateListener {
+            val height = it.animatedValue as Float
+            if (it.animatedFraction == 1f) {
+                correction.complete()
+                animator = null
+            }
+            renderMotion(height, 1f)
+        }
+        animation.start()
+    }
+
+    private fun cancelCorrection() {
+        removeCallbacks(finishFrame)
+        correction.reset()
+        animator?.cancel()
+        animator = null
+    }
+
+    private fun renderMotion(
+        height: Float,
+        progress: Float,
+    ) {
         applyTranslation(height)
         if (lastHeight != height || lastProgress != progress) {
             lastHeight = height

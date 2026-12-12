@@ -141,6 +141,8 @@ and `progress` (0 hidden, 1 fully open). `appliedBottomInset` only reduces the s
 pass the bottom space already reserved by your layout. Apply keyboard avoidance once.
 
 On Android API 30+, the native panel updates during the system IME animation callback.
+If Android increases the inset immediately after opening, the panel eases into place.
+During this correction, `height` follows the panel and `progress` stays at 1.
 On iOS 15+, its display link requests the attached screen’s maximum refresh rate while
 tracking motion and pauses at rest. For ProMotion iPhones, enable the Boolean
 `CADisableMinimumFrameDurationOnPhone` in the **application** Info.plist. UIKit chooses
