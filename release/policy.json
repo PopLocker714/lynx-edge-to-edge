@@ -7,7 +7,7 @@
         "ios-debug",
         "ios-release",
         "native-source-bindings",
-        "minimum-os-disclosure-0.1.0",
+        "minimum-os-disclosure-0.2.0",
         "independent-review",
         "edge-first-visible-frame-android",
         "edge-first-visible-frame-ios",

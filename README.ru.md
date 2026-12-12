@@ -8,9 +8,7 @@
 Safe area, инсеты, edge-to-edge и системные бары для [Lynx](https://lynxjs.org).
 `react-native-edge-to-edge` плюс `react-native-safe-area-context` в одном пакете.
 
-> **Pre-release / candidate.** В этой версии изменено native ownership. Исторические
-> проверки на устройствах не доказывают готовность этого артефакта; текущая
-> [матрица совместимости](./docs/compatibility.ru.md) описана отдельно.
+> Проверенные хосты описаны в [матрице совместимости](./docs/compatibility.ru.md).
 
 ## Поддержка платформ
 
@@ -18,6 +16,7 @@ Safe area, инсеты, edge-to-edge и системные бары для [Lyn
 |---|---|---|
 | Safe-area updates / rotation | Реализовано, per view | Реализовано, per view |
 | Перекрытие клавиатурой | API 30+; ниже ноль | Реализовано; multi-scene/floating QA требуется |
+| `KeyboardStickyView` | Android 11 (API 30)+ | iOS 15+ |
 | Style / visibility системных баров | Реализовано | No-op; status bar управляет native host |
 | Ранние globalProps | Seed своего окна, затем точная геометрия view | Seed attached owner window, затем точная геометрия view |
 
@@ -28,7 +27,7 @@ Safe area, инсеты, edge-to-edge и системные бары для [Lyn
 | Другие хосты Lynx | Не проверены |
 
 Пакет объявляет Android 6 (API 23) и iOS 12 минимальными версиями ОС.
-Проверка работы версии 0.1.0 на Android 6 и iOS 12 ещё предстоит.
+Проверка работы версии 0.2.0 на Android 6 и iOS 12 ещё предстоит.
 
 ## Назначение
 
@@ -109,6 +108,47 @@ export function Screen() {
 как padding или margin за вас.
 На Android API 30+ задайте `android:windowSoftInputMode="adjustNothing"` для
 Activity хоста, если за отступ под клавиатуру отвечает компонент.
+
+### KeyboardStickyView (в разработке)
+
+Компонент привязывает панель ввода к нижнему краю полноэкранной LynxView.
+При ручной настройке Android зарегистрируйте `KeyboardStickyBehavior()` в
+LynxViewBuilder и задайте `adjustNothing`. На iOS элемент регистрируется при
+линковке pod. Целевые платформы для движения вслед за пристыкованной клавиатурой —
+iOS 15+ и Android API 30+. На iOS 12–14 контейнер неподвижен. Геометрия на
+границе safe area в iOS 15–16 и поведение старых Android ещё требуют проверки.
+
+```tsx
+import { KeyboardStickyView, useSafeAreaInsets } from '@lynx-lab/edge-to-edge/react'
+
+export function Composer() {
+    const { bottom } = useSafeAreaInsets()
+    return (
+        <KeyboardStickyView
+            style={`position:absolute;bottom:${bottom}px;left:0;right:0;height:56px;`}
+            appliedBottomInset={bottom}
+        >
+            <input placeholder="Message" />
+        </KeyboardStickyView>
+    )
+}
+```
+
+Полноэкранный родитель оставляет место для движения и касаний. Пользовательские
+transform задавайте дочернему элементу. Вертикальным сдвигом контейнера управляет
+библиотека. В `bindkeyboardmotion` доступны `event.detail.height` (текущее перекрытие
+LynxView в dp/pt) и `progress` (0 — скрыта, 1 — открыта). В `appliedBottomInset`
+передавайте уже зарезервированный нижний отступ. За подъём панели должен отвечать один компонент.
+
+На Android API 30+ панель обновляется в системном обработчике анимации клавиатуры.
+Если сразу после открытия Android увеличивает высоту клавиатуры, панель плавно
+поднимается до новой границы. В этот момент `height` следует за панелью, а `progress` остаётся равным 1.
+На iOS 15+ во время движения display link запрашивает максимальную частоту экрана
+текущего окна и ставится на паузу в покое. Для iPhone с ProMotion включите Boolean
+`CADisableMinimumFrameDurationOnPhone` в Info.plist **приложения**. Фактическую
+частоту выбирает UIKit с учётом экрана, энергосбережения и температуры устройства.
+События фонового JS сообщают об изменении геометрии; измерять FPS следует по
+представленным кадрам.
 
 ## API
 

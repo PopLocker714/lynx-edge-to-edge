@@ -42,9 +42,12 @@ android {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    // Keep tests and the library on the same compatibility baseline as lynx-processor.
+    //noinspection GradleDependency
     testCompileOnly("org.lynxsdk.lynx:lynx:4.0.1")
     // compileOnly, не implementation: Lynx поставляет хост, а отгрузка его
     // как implementation рискует duplicate-class.
+    //noinspection GradleDependency
     compileOnly("org.lynxsdk.lynx:lynx:4.0.1")
 
     // Сгенерированный LynxLibraryProviderImpl помечается @androidx.annotation.Keep.

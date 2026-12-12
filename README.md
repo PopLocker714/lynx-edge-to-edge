@@ -8,9 +8,7 @@
 Safe area insets, edge-to-edge window and system bars for [Lynx](https://lynxjs.org).
 `react-native-edge-to-edge` plus `react-native-safe-area-context`, in one package.
 
-> **Pre-release / candidate.** Native ownership was changed in this revision. Historical
-> device results do not establish readiness of this artifact; the current consumer matrix is
-> [documented separately](./docs/compatibility.md).
+> See the [compatibility matrix](./docs/compatibility.md) for verified host profiles.
 
 ## Platform support
 
@@ -18,6 +16,7 @@ Safe area insets, edge-to-edge window and system bars for [Lynx](https://lynxjs.
 |---|---|---|
 | Safe-area updates / rotation | Implemented; per view | Implemented; per view |
 | Keyboard overlap | API 30+; zero below | Implemented; multi-scene/floating QA pending |
+| `KeyboardStickyView` | Android 11 (API 30)+ | iOS 15+ |
 | System-bar style / visibility | Implemented | No-op; native host controls status bar |
 | Early globalProps | Owner-window seed, then precise view geometry | Attached owner-window seed, then precise view geometry |
 
@@ -28,7 +27,7 @@ Safe area insets, edge-to-edge window and system bars for [Lynx](https://lynxjs.
 | Other Lynx hosts | Unverified |
 
 The package declares Android 6 (API 23) and iOS 12 as minimum versions.
-Runtime verification on Android 6 and iOS 12 remains pending for 0.1.0.
+Runtime verification on Android 6 and iOS 12 remains pending for 0.2.0.
 
 ## Purpose
 
@@ -108,6 +107,46 @@ export function Screen() {
 insets as padding or margin for you.
 On Android API 30+, set `android:windowSoftInputMode="adjustNothing"` on the host
 Activity when the component owns keyboard avoidance.
+
+### KeyboardStickyView (development)
+
+Use this container for a composer anchored at the bottom of a full-height Lynx surface.
+On Android register `KeyboardStickyBehavior()` on a manual LynxViewBuilder and use
+`adjustNothing`. iOS registers the element when the pod is linked. The component
+tracks a docked keyboard on iOS 15+ and Android API 30+. On iOS 12–14 it renders
+a stationary container. Geometry at the safe-area boundary on iOS 15–16 and
+older Android versions has not been verified.
+
+```tsx
+import { KeyboardStickyView, useSafeAreaInsets } from '@lynx-lab/edge-to-edge/react'
+
+export function Composer() {
+    const { bottom } = useSafeAreaInsets()
+    return (
+        <KeyboardStickyView
+            style={`position:absolute;bottom:${bottom}px;left:0;right:0;height:56px;`}
+            appliedBottomInset={bottom}
+        >
+            <input placeholder="Message" />
+        </KeyboardStickyView>
+    )
+}
+```
+
+Keep the panel under a full-height parent so clipping and hit testing include its travel.
+Place custom transforms on a child. The container owns its vertical displacement.
+`bindkeyboardmotion` exposes `event.detail.height` (current viewport overlap in dp/pt)
+and `progress` (0 hidden, 1 fully open). `appliedBottomInset` only reduces the shift;
+pass the bottom space already reserved by your layout. Apply keyboard avoidance once.
+
+On Android API 30+, the native panel updates during the system IME animation callback.
+If Android increases the inset immediately after opening, the panel eases into place.
+During this correction, `height` follows the panel and `progress` stays at 1.
+On iOS 15+, its display link requests the attached screen’s maximum refresh rate while
+tracking motion and pauses at rest. For ProMotion iPhones, enable the Boolean
+`CADisableMinimumFrameDurationOnPhone` in the **application** Info.plist. UIKit chooses
+the effective cadence according to the screen, power and thermal conditions. Background
+JS events report geometry changes and are unsuitable for measuring presented FPS.
 
 ## API
 

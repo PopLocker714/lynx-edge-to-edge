@@ -20,7 +20,15 @@
  * значение читается синхронно из lynx.__globalProps на первом кадре.
  */
 import type { ReactNode } from '@lynx-js/react'
-import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from '@lynx-js/react'
+import {
+    forwardRef,
+    useCallback,
+    useEffect,
+    useMemo,
+    useRef,
+    useSyncExternalStore,
+} from '@lynx-js/react'
+import type { BaseEventOrig, MainThread, NodesRef, Target, ViewProps } from '@lynx-js/types'
 import type {
     Edge,
     EdgeInsets,
@@ -50,6 +58,45 @@ export function useSafeAreaInsets(): EdgeInsets {
 export function useKeyboardHeight(): number {
     return useSafeAreaSnapshot().keyboardHeight
 }
+
+/** Height in logical pixels and visibility progress from 0 (hidden) to 1 (shown). */
+export interface KeyboardMotionEvent<T = Target>
+    extends BaseEventOrig<{ height: number; progress: number }, T> {
+    type: 'keyboardmotion'
+}
+
+interface KeyboardMotionBindings {
+    bindkeyboardmotion?: (event: KeyboardMotionEvent) => void
+    'main-thread:bindkeyboardmotion'?: (event: KeyboardMotionEvent<MainThread.Element>) => void
+}
+
+declare module '@lynx-js/types' {
+    interface IntrinsicElements {
+        'lynx-keyboard-sticky-view': ViewProps &
+            KeyboardMotionBindings & {
+                'applied-bottom-inset'?: number
+            }
+    }
+}
+
+export interface KeyboardStickyViewProps extends ViewProps, KeyboardMotionBindings {
+    /** Bottom inset already reserved by the containing layout, in logical pixels. */
+    appliedBottomInset?: number
+}
+
+export const KeyboardStickyView = forwardRef<NodesRef, KeyboardStickyViewProps>(
+    function KeyboardStickyView({ appliedBottomInset = 0, children, ...viewProps }, ref) {
+        return (
+            <lynx-keyboard-sticky-view
+                {...viewProps}
+                ref={ref}
+                applied-bottom-inset={appliedBottomInset}
+            >
+                {children}
+            </lynx-keyboard-sticky-view>
+        )
+    }
+)
 
 export interface SafeAreaProviderProps {
     children?: ReactNode | undefined

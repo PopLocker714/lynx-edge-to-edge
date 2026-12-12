@@ -27,6 +27,9 @@ function fixture() {
     const sources = [
         'LynxEdgeToEdgeModule.kt',
         'SafeAreaGeometry.kt',
+        'ImeCorrection.kt',
+        'ImeOpeningMotion.kt',
+        'KeyboardStickyBehavior.kt',
         'SafeAreaStore.kt',
         'EdgeToEdge.kt',
         'EdgeToEdgeInitProvider.kt',

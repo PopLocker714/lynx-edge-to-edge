@@ -22,7 +22,7 @@ const sdk = execFileSync('xcrun', ['--sdk', 'iphoneos', '--show-sdk-path'], {
     encoding: 'utf8',
 }).trim()
 mkdirSync('artifacts/ios', { recursive: true })
-for (const name of ['LynxEdgeToEdgeModule', 'LEESafeAreaStore']) {
+for (const name of ['LynxEdgeToEdgeModule', 'LEESafeAreaStore', 'LEEKeyboardStickyView']) {
     const args = [
         '-x',
         'objective-c',

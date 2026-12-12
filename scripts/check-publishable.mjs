@@ -9,13 +9,12 @@ import {
     rmSync,
     writeFileSync,
 } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 mkdirSync('artifacts', { recursive: true })
 const examples = mkdtempSync(resolve('artifacts', 'examples-'))
-const temporary = mkdtempSync(join(tmpdir(), 'lynx-edge-to-edge-pack-'))
+const temporary = mkdtempSync(resolve('artifacts', 'pack-'))
 try {
     const suppliedArchive = process.env.RELEASE_TARBALL
     const archive = suppliedArchive ? resolve(suppliedArchive) : join(temporary, 'package.tgz')
@@ -43,11 +42,15 @@ try {
         'ios/LynxEdgeToEdge.podspec',
         'ios/src/LynxEdgeToEdgeModule.h',
         'ios/src/LynxEdgeToEdgeModule.m',
+        'ios/src/LEEKeyboardStickyView.m',
+        'android/src/main/java/dev/lynxlab/edgetoedge/KeyboardStickyBehavior.kt',
         'ios/src/LEESafeAreaStore.h',
         'ios/src/LEESafeAreaStore.m',
         'android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdgeInitProvider.kt',
         'android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaStore.kt',
         'android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaGeometry.kt',
+        'android/src/main/java/dev/lynxlab/edgetoedge/ImeCorrection.kt',
+        'android/src/main/java/dev/lynxlab/edgetoedge/ImeOpeningMotion.kt',
         'android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdge.kt',
         'LICENSE',
         'THIRD_PARTY_NOTICES.md',

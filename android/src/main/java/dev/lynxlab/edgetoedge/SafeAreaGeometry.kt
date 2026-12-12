@@ -26,8 +26,12 @@ internal fun relativeSnapshot(
         right = (x + width - windowWidth + window.right).coerceIn(0f, width),
         bottom = (y + height - windowHeight + window.bottom).coerceIn(0f, height),
         left = (window.left - x).coerceIn(0f, width),
-        keyboardHeight =
-            (
-                minOf(y + height, windowHeight) - maxOf(y, windowHeight - window.keyboardHeight)
-            ).coerceAtLeast(0f),
+        keyboardHeight = keyboardOverlap(y, height, windowHeight, window.keyboardHeight),
     )
+
+internal fun keyboardOverlap(
+    y: Float,
+    height: Float,
+    windowHeight: Float,
+    imeHeight: Float,
+): Float = (minOf(y + height, windowHeight) - maxOf(y, windowHeight - imeHeight)).coerceAtLeast(0f)
