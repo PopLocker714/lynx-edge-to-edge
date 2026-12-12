@@ -12,7 +12,7 @@ PODS:
   - Lynx/ReleaseResource (3.9.0)
   - LynxBase/Framework (4.0.3):
     - LynxServiceAPI/Core
-  - LynxEdgeToEdge (0.1.0):
+  - LynxEdgeToEdge (0.2.0):
     - Lynx
   - LynxServiceAPI (4.0.3):
     - LynxServiceAPI/Core (= 4.0.3)
@@ -49,7 +49,7 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   Lynx: ad5ed649ccf1d761e6697bc5d6d4fa6f30ad13e3
   LynxBase: c90f118654a8b5ca43ce4fe2dae9661bd289ec7f
-  LynxEdgeToEdge: 48b427cc39b051e32688e53a37b599979732da74
+  LynxEdgeToEdge: 7f12fc0cbacbcbf3aa34056403bbe1dc3a415415
   LynxServiceAPI: 015608819cdcbc6a398613170baf27d07a2b5797
   PrimJS: a917134ed564e22594bcda526b940bc9a1de4e4d
 

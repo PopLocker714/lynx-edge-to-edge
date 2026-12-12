@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Add `KeyboardStickyView` for native keyboard-following layout on Android API 30+ and iOS 15+.
+- Expose per-view keyboard height and opening progress through `bindkeyboardmotion`.
+- On Android, preserve the current panel position when the keyboard animation reverses. Smooth late inset changes and use early confirmed docked-keyboard geometry when available on API 35+.
+- On iOS, follow interactive dismissal using the attached display's refresh cadence.
+
 ## 0.1.0
 
 - Report safe-area insets and keyboard overlap per Lynx view on Android and iOS.

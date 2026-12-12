@@ -8,9 +8,7 @@
 Safe area, инсеты, edge-to-edge и системные бары для [Lynx](https://lynxjs.org).
 `react-native-edge-to-edge` плюс `react-native-safe-area-context` в одном пакете.
 
-> **Pre-release / candidate.** В этой версии изменено native ownership. Исторические
-> проверки на устройствах не доказывают готовность этого артефакта; текущая
-> [матрица совместимости](./docs/compatibility.ru.md) описана отдельно.
+> Проверенные хосты описаны в [матрице совместимости](./docs/compatibility.ru.md).
 
 ## Поддержка платформ
 
@@ -18,6 +16,7 @@ Safe area, инсеты, edge-to-edge и системные бары для [Lyn
 |---|---|---|
 | Safe-area updates / rotation | Реализовано, per view | Реализовано, per view |
 | Перекрытие клавиатурой | API 30+; ниже ноль | Реализовано; multi-scene/floating QA требуется |
+| `KeyboardStickyView` | Android 11 (API 30)+ | iOS 15+ |
 | Style / visibility системных баров | Реализовано | No-op; status bar управляет native host |
 | Ранние globalProps | Seed своего окна, затем точная геометрия view | Seed attached owner window, затем точная геометрия view |
 
@@ -28,7 +27,7 @@ Safe area, инсеты, edge-to-edge и системные бары для [Lyn
 | Другие хосты Lynx | Не проверены |
 
 Пакет объявляет Android 6 (API 23) и iOS 12 минимальными версиями ОС.
-Проверка работы версии 0.1.0 на Android 6 и iOS 12 ещё предстоит.
+Проверка работы версии 0.2.0 на Android 6 и iOS 12 ещё предстоит.
 
 ## Назначение
 

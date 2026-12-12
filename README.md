@@ -8,9 +8,7 @@
 Safe area insets, edge-to-edge window and system bars for [Lynx](https://lynxjs.org).
 `react-native-edge-to-edge` plus `react-native-safe-area-context`, in one package.
 
-> **Pre-release / candidate.** Native ownership was changed in this revision. Historical
-> device results do not establish readiness of this artifact; the current consumer matrix is
-> [documented separately](./docs/compatibility.md).
+> See the [compatibility matrix](./docs/compatibility.md) for verified host profiles.
 
 ## Platform support
 
@@ -18,6 +16,7 @@ Safe area insets, edge-to-edge window and system bars for [Lynx](https://lynxjs.
 |---|---|---|
 | Safe-area updates / rotation | Implemented; per view | Implemented; per view |
 | Keyboard overlap | API 30+; zero below | Implemented; multi-scene/floating QA pending |
+| `KeyboardStickyView` | Android 11 (API 30)+ | iOS 15+ |
 | System-bar style / visibility | Implemented | No-op; native host controls status bar |
 | Early globalProps | Owner-window seed, then precise view geometry | Attached owner-window seed, then precise view geometry |
 
@@ -28,7 +27,7 @@ Safe area insets, edge-to-edge window and system bars for [Lynx](https://lynxjs.
 | Other Lynx hosts | Unverified |
 
 The package declares Android 6 (API 23) and iOS 12 as minimum versions.
-Runtime verification on Android 6 and iOS 12 remains pending for 0.1.0.
+Runtime verification on Android 6 and iOS 12 remains pending for 0.2.0.
 
 ## Purpose
 
