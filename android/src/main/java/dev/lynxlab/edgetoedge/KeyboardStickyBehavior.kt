@@ -68,7 +68,10 @@ private class KeyboardStickyContainer(
     private var activeAnimation: WindowInsetsAnimationCompat? = null
     private var openExtent = 0
     private val correction = ImeCorrection()
-    private val finishFrame = Runnable { correction.finishFrame() }
+    private val finishFrame =
+        Runnable {
+            correction.finishFrame { syncSettledInsets() }
+        }
     private var animator: ValueAnimator? = null
     private var lastHeight = Float.NaN
     private var lastProgress = Float.NaN
@@ -84,8 +87,12 @@ private class KeyboardStickyContainer(
         object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
             override fun onPrepare(animation: WindowInsetsAnimationCompat) {
                 if (animation.typeMask and ime != 0) {
-                    val interruptedHeight = if (animator != null) lastHeight else Float.NaN
-                    cancelCorrection()
+                    val replacing =
+                        activeAnimation != null || correction.awaitingFrame || animator != null
+                    val interruptedHeight = if (replacing) lastHeight else Float.NaN
+                    removeCallbacks(finishFrame)
+                    animator?.cancel()
+                    animator = null
                     correction.beginAnimation(interruptedHeight)
                     activeAnimation = animation
                 }
@@ -115,7 +122,6 @@ private class KeyboardStickyContainer(
                     activeAnimation = null
                     correction.endAnimation(openExtent)
                     postOnAnimation(finishFrame)
-                    syncSettledInsets()
                 }
             }
         }
@@ -174,7 +180,13 @@ private class KeyboardStickyContainer(
             }
         if (activeAnimation != null) {
             val displayed = correction.recordFrame(bottom, height, progress)
-            renderMotion(displayed, progress)
+            val displayedProgress =
+                if (openPx > 0f && displayed != height) {
+                    (displayed * resources.displayMetrics.density / openPx).coerceIn(0f, 1f)
+                } else {
+                    progress
+                }
+            renderMotion(displayed, displayedProgress)
             return
         }
         when (correction.settle(bottom, height, lastHeight)) {
@@ -200,8 +212,8 @@ private class KeyboardStickyContainer(
         }
         val animation = ValueAnimator.ofFloat(lastHeight, target)
         animator = animation
-        animation.duration = 160L
-        animation.interpolator = DecelerateInterpolator()
+        animation.duration = 100L
+        animation.interpolator = DecelerateInterpolator(0.75f)
         animation.addUpdateListener {
             val height = it.animatedValue as Float
             if (it.animatedFraction == 1f) {
@@ -211,6 +223,9 @@ private class KeyboardStickyContainer(
             renderMotion(height, 1f)
         }
         animation.start()
+        // The IME is already covering the field. Advance on this draw, before the next vsync.
+        val rate = display?.refreshRate ?: return
+        if (rate > 0f && animation.isRunning) animation.currentPlayTime = (1000f / rate).toLong()
     }
 
     private fun cancelCorrection() {

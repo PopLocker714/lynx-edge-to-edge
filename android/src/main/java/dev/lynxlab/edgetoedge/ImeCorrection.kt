@@ -9,9 +9,12 @@ internal class ImeCorrection {
     private var justOpened = false
     private var targetHeight = Float.NaN
 
+    var awaitingFrame = false
+        private set
     private var interruptedHeight = Float.NaN
 
     fun beginAnimation(height: Float) {
+        reset()
         interruptedHeight = height
     }
 
@@ -20,20 +23,29 @@ internal class ImeCorrection {
         height: Float,
         progress: Float,
     ): Float {
-        if (firstBottom < 0) firstBottom = bottom
-        lastBottom = bottom
-        // Back can start from the full system inset while the panel is still catching up.
-        if (interruptedHeight.isFinite() && firstBottom > 0) {
-            return minOf(height, interruptedHeight * progress)
+        if (firstBottom < 0) {
+            firstBottom = bottom
+            // A replacement animation may restart at either system endpoint.
+            // If Android already supplies intermediate geometry, follow it directly.
+            if (progress > 0f && progress < 1f) interruptedHeight = Float.NaN
         }
-        return height
+        lastBottom = bottom
+        if (!interruptedHeight.isFinite()) return height
+        return if (firstBottom == 0) {
+            height + interruptedHeight * (1f - progress)
+        } else {
+            minOf(height, interruptedHeight * progress)
+        }
     }
 
     fun endAnimation(upperBound: Int) {
+        awaitingFrame = true
         justOpened = firstBottom >= 0 && lastBottom > firstBottom && lastBottom == upperBound
     }
 
-    fun finishFrame() {
+    fun finishFrame(sync: () -> Unit) {
+        awaitingFrame = false
+        sync()
         justOpened = false
     }
 
@@ -49,7 +61,8 @@ internal class ImeCorrection {
             targetHeight = height
             return Action.ANIMATE
         }
-        if (bottom < lastBottom) justOpened = false
+        // onEnd can expose a stale root inset just before a replacement onPrepare.
+        if (awaitingFrame) return Action.KEEP
         complete()
         return Action.APPLY
     }
@@ -62,6 +75,7 @@ internal class ImeCorrection {
         interruptedHeight = Float.NaN
         firstBottom = -1
         lastBottom = 0
+        awaitingFrame = false
         justOpened = false
         complete()
     }
