@@ -50,6 +50,7 @@ try {
         'android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaStore.kt',
         'android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaGeometry.kt',
         'android/src/main/java/dev/lynxlab/edgetoedge/ImeCorrection.kt',
+        'android/src/main/java/dev/lynxlab/edgetoedge/ImeOpeningMotion.kt',
         'android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdge.kt',
         'LICENSE',
         'THIRD_PARTY_NOTICES.md',

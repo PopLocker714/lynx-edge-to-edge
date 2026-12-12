@@ -16,6 +16,7 @@ const kotlinFiles = [
     'SafeAreaStore.kt',
     'SafeAreaGeometry.kt',
     'ImeCorrection.kt',
+    'ImeOpeningMotion.kt',
     'KeyboardStickyBehavior.kt',
     'EdgeToEdge.kt',
     'EdgeToEdgeInitProvider.kt',
