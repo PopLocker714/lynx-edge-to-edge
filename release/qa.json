@@ -1,33 +1,33 @@
 {
     "schemaVersion": 1,
     "name": "@lynx-lab/edge-to-edge",
-    "version": "0.1.0",
-    "sourceCommit": "87982d0638ebaee77ba3597ac9a1b2a27882e5ba",
-    "sha256": "c382813447e146140df7c29465a17a6c1ec340c7e6b5f00cddc82299dfbb50f4",
-    "prepareRunId": "47104110519",
-    "acceptedBy": "PopLocker714 (maintainer; authorized the release plan and minimum OS disclosure)",
-    "acceptedAt": "2026-12-03T13:20:39Z",
+    "version": "0.2.0",
+    "sourceCommit": "937b5cfa0f72959eeae593fd09f2fddba7d30bb8",
+    "sha256": "2fa5dde0521b9efcf54d2c3d5d8a22407ba833679ca43d7f99ad4d6f64c48486",
+    "prepareRunId": "49002678210",
+    "acceptedBy": "Codex (release QA on behalf of PopLocker714, who authorized publication)",
+    "acceptedAt": "2026-12-13T18:59:18.560890+00:00",
     "gaps": [],
     "checks": [
         {
             "id": "android-debug",
             "status": "pass",
-            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; Android 16 AVD, Debug",
+            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical Pixel 9 Android 17, Debug instrumentation",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
         {
             "id": "android-release-r8",
             "status": "pass",
-            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; Pixel 9 Android 17 and Android 16 AVD, Release/R8",
+            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical Pixel 9 Android 17, Release/R8",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
@@ -37,8 +37,8 @@
             "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical iPhone 11 iOS 18.4.1, signed Debug",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
@@ -48,41 +48,45 @@
             "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical iPhone 11 iOS 18.4.1, signed Release",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
         {
             "id": "native-source-bindings",
             "status": "pass",
-            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; frozen consumer install, Android Debug/Release and iOS CocoaPods",
+            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; frozen archive install and build phase evidence",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
+                },
+                {
+                    "path": "release/evidence/edge-0.2.0-ios-bindings-verifier.patch",
+                    "sha256": "7583864f7bda51542590e6bdf7ce4cc9288666f2455f641c44cd6b72d99ce729"
                 }
             ]
         },
         {
-            "id": "minimum-os-disclosure-0.1.0",
+            "id": "minimum-os-disclosure-0.2.0",
             "status": "pass",
-            "profile": "Both packed READMEs explicitly disclose deferred runtime coverage on Android 6 (API 23) and iOS 12",
+            "profile": "Android 6 / iOS 12 runtime coverage deferred in both archived READMEs",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
         {
             "id": "independent-review",
             "status": "pass",
-            "profile": "Read-only archive and source-provenance review, with documented README-only equivalence",
+            "profile": "Independent read-only source and archive review, with verifier correction recorded",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
@@ -92,31 +96,31 @@
             "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical Pixel 9 Android 17, Release/R8",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
+                },
+                {
+                    "path": "release/evidence/edge-0.2.0-android-first-frame.png",
+                    "sha256": "b0d98021b368e9fcab97dcb78909df4990a1e6d154142e457b064e7eb46f4203"
                 }
             ]
         },
         {
             "id": "edge-first-visible-frame-ios",
             "status": "pass",
-            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical iPhone 11 iOS 18.4.1, signed Release, USB display capture",
+            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical iPhone 11 iOS 18.4.1, signed Release; two USB screen captures",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 },
                 {
-                    "path": "release/evidence/edge-0.1.0-iphone-first-frame-1.png",
-                    "sha256": "6338c2032b5003f0d103807d46ee5aefd339960b8dde0175eedc20622ed35689"
+                    "path": "release/evidence/edge-0.2.0-ios-first-frame-1.png",
+                    "sha256": "18ee8d849cc6aa266e24bd41c927643e31117850ac1d351c111b24f96aef48fa"
                 },
                 {
-                    "path": "release/evidence/edge-0.1.0-iphone-first-frame-2.png",
-                    "sha256": "67aacfd7b1fe32fd0e8912fc2bb7f0c6874faef004593bfb994ea7cdc9e0089d"
-                },
-                {
-                    "path": "release/evidence/edge-0.1.0-iphone-first-frame-3.png",
-                    "sha256": "4e7bc6935cfa29c90babaa76c9edbfeb2963f2929e7d42c2afac9d333cb36109"
+                    "path": "release/evidence/edge-0.2.0-ios-first-frame-2.png",
+                    "sha256": "b458a4fc0aaad5e17bae0ef97034a53120594b56a6e6b1c06488a071fde4af74"
                 }
             ]
         },
@@ -126,30 +130,38 @@
             "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical Pixel 9 Android 17, Release/R8",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
+                },
+                {
+                    "path": "release/evidence/edge-0.2.0-android-rotation-landscape.png",
+                    "sha256": "dffcf5aef635d3a635e83fd1528f7ad3ba5f91e7bfef59b7e03645b826b1f59a"
+                },
+                {
+                    "path": "release/evidence/edge-0.2.0-android-rotation-restored.png",
+                    "sha256": "fbd8dad66300689dfc33fdeeacda5c4c0a544c2f1af0c3aa41a3c883021991ea"
                 }
             ]
         },
         {
             "id": "edge-keyboard-ios-release",
             "status": "pass",
-            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical iPhone 11 iOS 18.4.1, signed Release",
+            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical iPhone 11 iOS 18.4.1, signed Release; native host field",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
         {
             "id": "edge-multiview-late-owner",
             "status": "pass",
-            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; Android 16 Debug instrumentation and physical iPhone 11 iOS 18.4.1 Debug",
+            "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical Pixel 9 Android 17 and iPhone 11 iOS 18.4.1, Debug",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         },
@@ -159,8 +171,8 @@
             "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0; physical Pixel 9 Android 17, Release/R8",
             "evidence": [
                 {
-                    "path": "release/evidence/edge-to-edge-0.1.0.json",
-                    "sha256": "060228f9374121ab46509004e60b2002019aa0193a421d44ca4fac4c8f5191ea"
+                    "path": "release/evidence/edge-to-edge-0.2.0.json",
+                    "sha256": "96ef7c27d8b3d610f31c17b46983b6b2a28f3f6a0835cc42ee1407fa935f4651"
                 }
             ]
         }

@@ -1,0 +1,371 @@
+{
+    "candidate": {
+        "schemaVersion": 1,
+        "name": "@lynx-lab/edge-to-edge",
+        "version": "0.2.0",
+        "sourceCommit": "937b5cfa0f72959eeae593fd09f2fddba7d30bb8",
+        "sha256": "2fa5dde0521b9efcf54d2c3d5d8a22407ba833679ca43d7f99ad4d6f64c48486",
+        "policySha256": "2d139e8fba17f0dd70e039d594549c2781d1b23362ac0d1119b5ffa87a77c87d",
+        "prepareRunId": "49002678210",
+        "repository": "PopLocker714/lynx-edge-to-edge"
+    },
+    "fixture": {
+        "commit": "ebcbde7",
+        "profile": "Sparkling 2.1.0-rc.36 / Lynx 3.9.0 / ReactLynx 0.125.0",
+        "android": "Pixel 9 Android 17",
+        "ios": "iPhone 11 iOS 18.4.1",
+        "xcode": "27.2 (27B52)",
+        "consumerMinimumIOS": "15.6"
+    },
+    "android": {
+        "device": "Pixel 9 Android 17",
+        "debugMultiView250Frames": "pass",
+        "releaseFirstCapturedAppFrame": "generation 1, top=65.9dp, bottom=24dp",
+        "releaseBarsHiddenAfterResume": "pass",
+        "keyboardShowHide": "observed, open height 367.6dp",
+        "releaseRotation": {
+            "status": "pass",
+            "units": "dp",
+            "portrait": {
+                "top": 65.9,
+                "right": 0,
+                "bottom": 24,
+                "left": 0
+            },
+            "landscape": {
+                "top": 24,
+                "right": 65.9,
+                "bottom": 24,
+                "left": 0
+            },
+            "restoredPortrait": true
+        },
+        "debugApkSha256": "e979bc77d118c1bef1a580d8f37efa03972fbea16009a772fb66afebf9051f3c",
+        "releaseR8ApkSha256": "efc40e04bb94eb90ff64d65e76bf1a0f88e7c5f47a4fa02ebc37e5defcf110be",
+        "r8MappingSha256": "a4e8d0cbe6b2ff8b383457c753f47bffc966f23b6de7633a98ff2fa5f20f82c1"
+    },
+    "ios": {
+        "releaseSignedExecutableSha256": "2448756191aaddf5c2ecb0339c88cb1ef2ad9c4076bd711ba931297a6f1c8cd6",
+        "debugSignedExecutableSha256": "b76b68fd9fed87a0da61eba16f2cad6a41231839f34601c3cbc76877fcc7434f",
+        "debugDylibHashes": {
+            "SparklingGoInHouse.debug.dylib": "ae604c44c02a7e46c055097470f24fc60d08af0ba1155149a1b0f581e6f393e1"
+        },
+        "releaseKeyboard": {
+            "present": [
+                "@e51 [text] \"current: t=48.0 r=0 b=34 l=0.0 kb=345 g=5 globalProps\"",
+                "@e58 [text-field] \"qa\" [focused] [editable]"
+            ],
+            "dismissed": [
+                "@e8 [text] \"current: t=48.0 r=0 b=34 l=0.0 kb=0 g=6 globalProps\"",
+                "@e15 [text-field] \"qa\" [editable]"
+            ],
+            "scope": "Native host field; validates keyboard overlap delivered to Lynx"
+        },
+        "releaseFirstVisibleFrames": [
+            {
+                "firstVisibleFrame": 99,
+                "previousIntervalMs": 16.667,
+                "nextIntervalMs": 16.667,
+                "topPt": 48,
+                "bottomPt": 34,
+                "generation": 1,
+                "source": "globalProps",
+                "image": "edge-0.2.0-ios-first-frame-1.png"
+            },
+            {
+                "firstVisibleFrame": 169,
+                "previousIntervalMs": 16.667,
+                "nextIntervalMs": 16.667,
+                "topPt": 48,
+                "bottomPt": 34,
+                "generation": 1,
+                "source": "globalProps",
+                "image": "edge-0.2.0-ios-first-frame-2.png"
+            }
+        ],
+        "firstFrameMethod": "USB AVCaptureVideoDataOutput, earliest frame with Lynx pixels; app-only label crop with brightness increased to make the system fade-in readable.",
+        "debugMultiView": {
+            "status": "PASS",
+            "checks": [
+                {
+                    "phase": "unattached",
+                    "snapshot": {
+                        "bottom": 0,
+                        "edgeToEdge": true,
+                        "generation": 0,
+                        "keyboardHeight": 0,
+                        "left": 0,
+                        "right": 0,
+                        "top": 0
+                    }
+                },
+                {
+                    "frame": "{{0, 0}, {414, 896}}",
+                    "expected": {
+                        "left": 0,
+                        "top": 48,
+                        "right": 0,
+                        "bottom": 34
+                    },
+                    "name": "full",
+                    "snapshot": {
+                        "bottom": 34,
+                        "generation": 1,
+                        "keyboardHeight": 0,
+                        "left": 0,
+                        "top": 48,
+                        "right": 0,
+                        "edgeToEdge": true
+                    },
+                    "globalProps": {
+                        "bottom": 34,
+                        "generation": 1,
+                        "keyboardHeight": 0,
+                        "left": 0,
+                        "top": 48,
+                        "right": 0,
+                        "edgeToEdge": true
+                    }
+                },
+                {
+                    "frame": "{{20, 120}, {374, 656}}",
+                    "expected": {
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0
+                    },
+                    "name": "embedded",
+                    "snapshot": {
+                        "bottom": 0,
+                        "generation": 1,
+                        "keyboardHeight": 0,
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "edgeToEdge": true
+                    },
+                    "globalProps": {
+                        "bottom": 0,
+                        "generation": 1,
+                        "keyboardHeight": 0,
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "edgeToEdge": true
+                    }
+                },
+                {
+                    "frame": "{{20, 120}, {374, 656}}",
+                    "expected": {
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0
+                    },
+                    "name": "after-notification",
+                    "snapshot": {
+                        "bottom": 0,
+                        "generation": 1,
+                        "keyboardHeight": 0,
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "edgeToEdge": true
+                    },
+                    "globalProps": {
+                        "bottom": 0,
+                        "generation": 1,
+                        "keyboardHeight": 0,
+                        "left": 0,
+                        "top": 0,
+                        "right": 0,
+                        "edgeToEdge": true
+                    }
+                }
+            ]
+        }
+    },
+    "nativeBindings": {
+        "profile": "sparkling-2.1.0-rc.36-lynx-3.9.0",
+        "jsProfile": {
+            "@lynx-js/react": "0.125.0",
+            "@lynx-js/types": "4.2.1"
+        },
+        "sha256": "2fa5dde0521b9efcf54d2c3d5d8a22407ba833679ca43d7f99ad4d6f64c48486",
+        "android": {
+            "runtime": {
+                "Debug": {
+                    "org.lynxsdk.lynx:lynx": "3.9.0",
+                    "com.tiktok.sparkling:sparkling": "2.1.0-rc.36"
+                },
+                "Release": {
+                    "com.tiktok.sparkling:sparkling": "2.1.0-rc.36",
+                    "org.lynxsdk.lynx:lynx": "3.9.0"
+                }
+            },
+            "files": [
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/LynxEdgeToEdgeModule.kt",
+                    "sha256": "0aafcd4499956c4942bad4494ac3f254549e53e1164bab2ab83f8156cab320ae"
+                },
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaStore.kt",
+                    "sha256": "4c9bbe9f46fee010561cfc39e3f66c3a4054d1ee68444847b205444215163cfd"
+                },
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaGeometry.kt",
+                    "sha256": "e89c58aa51c2bf4787f0ccb729b1ee17bb828943b328f726bbc33da15d9fcaf3"
+                },
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/ImeCorrection.kt",
+                    "sha256": "4cd770e3fe87bc74baa07c449c38356db877f764d8c722cd10c30bc7ba34a085"
+                },
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/ImeOpeningMotion.kt",
+                    "sha256": "39c20d3e152a47dd691c4962fd81d1bf74ba8b97bc6eecc4af2b7140d0ff3c59"
+                },
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/KeyboardStickyBehavior.kt",
+                    "sha256": "4d01a44600c8622a26e0866d2a8fc0da9d466309a07179438a8ba26f4805d6b8"
+                },
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdge.kt",
+                    "sha256": "a406427b643f5e53233a5967668b7860d44820cb1197a36f50f6bf47170540ae"
+                },
+                {
+                    "path": "package/android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdgeInitProvider.kt",
+                    "sha256": "18b43d9d15b51c82de191af86148294671559ca2fbe092be6eb58460058ce981"
+                },
+                {
+                    "path": "fixture/android/app/build/generated/source/lynxLibraryRegistry/debug/com/lynx/tasm/library/LynxAutolinkGenerated.java",
+                    "sha256": "62217328173343d7a0f6b74f16a161c6e74ac348ba284e891a203ab66afdd80d"
+                },
+                {
+                    "path": "fixture/android/app/build/generated/source/lynxLibraryRegistry/release/com/lynx/tasm/library/LynxAutolinkGenerated.java",
+                    "sha256": "62217328173343d7a0f6b74f16a161c6e74ac348ba284e891a203ab66afdd80d"
+                }
+            ]
+        },
+        "ios": {
+            "files": [
+                {
+                    "path": "package/ios/src/LynxEdgeToEdgeModule.m",
+                    "sha256": "36540faf45ee7873aa9a9abd2c70da308b5032b20bd82a383b2c750024fc9182"
+                },
+                {
+                    "path": "package/ios/src/LEESafeAreaStore.m",
+                    "sha256": "855173cfa332b2c78721cbade13d6b74d80c7c9a5da2a41548928c495a9209ce"
+                },
+                {
+                    "path": "package/ios/src/LEEKeyboardStickyView.m",
+                    "sha256": "4f7d9cadcb0616d52064f0531a62a6e6bf14a48f566b484e0de78bce95dd5c38"
+                },
+                {
+                    "path": "package/ios/src/LynxEdgeToEdgeModule.h",
+                    "sha256": "1036554afd76d537944b13acc7badb6f77584d0c48f3690f2478797202b72b7a"
+                },
+                {
+                    "path": "package/ios/src/LEESafeAreaStore.h",
+                    "sha256": "5d3c64448a4caf6debd513fca10592c0a9ee8812b052a64ebef0870912ba05ca"
+                },
+                {
+                    "path": "package/ios/src/LEEKeyboardMotionState.h",
+                    "sha256": "6c4bc0f58079d015d218395a573d186c7688ffb35c7f62c3f2b84e31969786d1"
+                },
+                {
+                    "path": "fixture/ios/generated/lynx-library/LynxGeneratedLibraryRegistry.m",
+                    "sha256": "fe5cbb01c3860357db96113e27fa4a9f3f5146f35b44b60bbbd0dc8c36a33108"
+                },
+                {
+                    "path": "fixture/ios/Pods/LynxEdgeToEdge.xcodeproj/project.pbxproj",
+                    "sha256": "659c2cfbd0885138015e80d532b1374d697b15474c27dea4f1557ef334272f09"
+                },
+                {
+                    "path": "fixture/ios/Pods/Pods.xcodeproj/project.pbxproj",
+                    "sha256": "31c0c44be6967003da710a7a88cb4274598518142b7077cbf3fa8d335870500b"
+                },
+                {
+                    "path": "fixture/ios/Pods/LynxLibraryRegistry.xcodeproj/project.pbxproj",
+                    "sha256": "7057b91ae93efdb34b66bcb37c36c4fb6b6f977169f6bae7a47a43d0450d4585"
+                },
+                {
+                    "path": "fixture/ios/SparklingGo.xcodeproj/project.pbxproj",
+                    "sha256": "bb423b179d97b51f22edc0978dec3e7110920a46c971eeef598f558d5e214550"
+                },
+                {
+                    "path": "fixture/ios/Podfile.lock",
+                    "sha256": "d2b9ba1dd3748e36349aaa5e85b9e71ef6134d9e94102a126091493f1ba55015"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/Pods-SparklingGo/Pods-SparklingGo.debug.xcconfig",
+                    "sha256": "bc29531c6cc4fb877f7687c1cd83d330fa1fb8d6ed17c574d0509ee470bacdf8"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/Pods-SparklingGo/Pods-SparklingGo.release.xcconfig",
+                    "sha256": "bc29531c6cc4fb877f7687c1cd83d330fa1fb8d6ed17c574d0509ee470bacdf8"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/Pods-SparklingGoInHouse/Pods-SparklingGoInHouse.debug.xcconfig",
+                    "sha256": "446f6a7c9de86520041b4ea17835d7576a06c22365e122bcc89fefb854885735"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/Pods-SparklingGoInHouse/Pods-SparklingGoInHouse.release.xcconfig",
+                    "sha256": "446f6a7c9de86520041b4ea17835d7576a06c22365e122bcc89fefb854885735"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/LynxEdgeToEdge/LynxEdgeToEdge.debug.xcconfig",
+                    "sha256": "b04ba1e626767529ba7be0d231796828bf11d52e76f9df111e19ab9a3b047350"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/LynxEdgeToEdge/LynxEdgeToEdge.release.xcconfig",
+                    "sha256": "b04ba1e626767529ba7be0d231796828bf11d52e76f9df111e19ab9a3b047350"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/LynxLibraryRegistry/LynxLibraryRegistry.debug.xcconfig",
+                    "sha256": "3e940abbd5620ac214c11af27ab17e58521d58d83b07dd24eb8b1a88b1599dee"
+                },
+                {
+                    "path": "fixture/ios/Pods/Target Support Files/LynxLibraryRegistry/LynxLibraryRegistry.release.xcconfig",
+                    "sha256": "3e940abbd5620ac214c11af27ab17e58521d58d83b07dd24eb8b1a88b1599dee"
+                }
+            ]
+        },
+        "verifierScope": "The tracked validator has the 0.1.0 iOS file inventory. Applied the attached inventory correction to a temporary copy only. It checks both new files in the actual pod build phases and hashes installed sources. Archive and package source are unchanged."
+    },
+    "minimumOs": "Both packed READMEs explicitly disclose that Android 6 (API 23) and iOS 12 runtime verification of 0.2.0 is deferred.",
+    "independentReview": {
+        "method": "Read-only second-agent review of Android and iOS KeyboardStickyView, public and native behavior, lifecycle/callback continuity, and source/manifest identity",
+        "sourceCommit": "937b5cfa0f72959eeae593fd09f2fddba7d30bb8",
+        "archiveMembersComparedAgainstGit": 38,
+        "runtimeBlockersFound": 0,
+        "findings": [
+            "The consumer verifier's iOS build phases and hash inventory omit the two new files. Verified actual build phases and installed sources using the attached inventory correction."
+        ]
+    },
+    "damariCorroboration": {
+        "scope": "Separate integration runs, outside the exact Sparkling release archive consumer checks",
+        "androidSourceCommit": "1c3e4de4047575e07f4b51885c44948b022d176d",
+        "androidNativeFilesIdenticalToArchive": [
+            "android/build.gradle.kts",
+            "android/consumer-rules.pro",
+            "android/src/main/AndroidManifest.xml",
+            "android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdge.kt",
+            "android/src/main/java/dev/lynxlab/edgetoedge/EdgeToEdgeInitProvider.kt",
+            "android/src/main/java/dev/lynxlab/edgetoedge/ImeCorrection.kt",
+            "android/src/main/java/dev/lynxlab/edgetoedge/ImeOpeningMotion.kt",
+            "android/src/main/java/dev/lynxlab/edgetoedge/KeyboardStickyBehavior.kt",
+            "android/src/main/java/dev/lynxlab/edgetoedge/LynxEdgeToEdgeModule.kt",
+            "android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaGeometry.kt",
+            "android/src/main/java/dev/lynxlab/edgetoedge/SafeAreaStore.kt"
+        ],
+        "android": {
+            "profile": "Pixel 9 Android 17, Damari Release, Lynx 4.2.0",
+            "apkSha256": "b52a6700098e5d045ce822c17a1d739f127999bcb9a4d7a63764ee8019724c01",
+            "scope": "Natural delayed Gboard transition at 60 and 120 Hz",
+            "relation": "Native file equivalence only; earlier Damari used separate native and JS inputs"
+        },
+        "iosNativeAndJSSourceEquivalenceFrom": "c176390",
+        "ios": "Physical iPhone 11 interactive dismissal and reversal preserved draft and focus; 120 Hz iOS hardware check remains outside current coverage."
+    }
+}

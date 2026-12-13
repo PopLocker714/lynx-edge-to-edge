@@ -1,0 +1,14 @@
+--- a/scripts/consumer/bindings.mjs
++++ b/scripts/consumer/bindings.mjs
+@@ -112,0 +113,2 @@
++    const keyboardSource = join(directory, 'src/LEEKeyboardStickyView.m')
++    const keyboardHeader = join(directory, 'src/LEEKeyboardMotionState.h')
+@@ -115 +117 @@
+-        [source, storeSource, join(support, `${pod}-dummy.m`)],
++        [source, storeSource, keyboardSource, join(support, `${pod}-dummy.m`)],
+@@ -120 +122 @@
+-        [header, storeHeader, join(support, `${pod}-umbrella.h`)],
++        [header, storeHeader, keyboardHeader, join(support, `${pod}-umbrella.h`)],
+@@ -152 +154 @@
+-        files: fileEvidence([source, storeSource, header, storeHeader, registry, ...projectFiles]),
++        files: fileEvidence([source, storeSource, keyboardSource, header, storeHeader, keyboardHeader, registry, ...projectFiles]),
