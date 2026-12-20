@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import ts from 'typescript'
 
 // Owner: Lynx Lab. This restores an omitted upstream declaration, not an invented type.
-if (new Date() >= new Date('2026-12-17T00:00:00Z')) {
+if (new Date() >= new Date('2027-01-20T00:00:00Z')) {
     throw new Error('ReactLynx declaration compatibility exception expired; reassess upstream')
 }
 const manifest = JSON.parse(readFileSync('node_modules/@lynx-js/react/package.json', 'utf8'))

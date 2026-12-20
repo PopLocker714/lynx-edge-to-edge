@@ -35,7 +35,10 @@ ReactLynx 0.125 npm declarations пропускают `ElementNode`; `types/reac
 восстанавливает дословную upstream declaration из commit db8f978aba9b2e896a71d835ebcb0f2dcc9b68c2,
 Apache-2.0. Dev-only, не экспортируется и не пакуется. `@types/react` и internal-preact alias
 закреплены точно. Negative control без файла обязан показать только отсутствие ElementNode.
-Владелец Lynx Lab; пересмотр 2026-12-16, истечение 2026-12-17. Удалить после upstream fix и проверки.
+Lynx Lab перепроверила исключение 20 декабря 2026 года. Оно истекает 20 января 2027 года по UTC.
+В ReactLynx 0.126.1 уже есть декларация `ElementNode`. В закреплённой версии 0.125.0
+без неё остаётся ошибка TS2304. Удалите временную декларацию, когда минимальная
+версия пройдёт строгую проверку без неё.
 
 `@lynx-js/types` 4.2.1 содержит устаревшее расширение `react.JSX`: при hoisted install
 оно смешивает refs React DOM input с Lynx и затеняет Lynx `SVGProps`. Dev-only patch под

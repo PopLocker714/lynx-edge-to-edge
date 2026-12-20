@@ -35,7 +35,10 @@ ReactLynx 0.125 npm declarations omit `ElementNode`; `types/reactlynx-0.125.d.ts
 upstream declaration from commit db8f978aba9b2e896a71d835ebcb0f2dcc9b68c2, Apache-2.0.
 Development only, neither exported nor packed. `@types/react` and internal-preact alias are pinned.
 The negative control without that file must report only the omitted ElementNode.
-Owner: Lynx Lab; review 2026-12-16, expires 2026-12-17. Remove after upstream fix and verification.
+Lynx Lab reviewed this exception on 2026-12-20. It expires on 2027-01-20 UTC.
+ReactLynx 0.126.1 declares `ElementNode` upstream. The pinned 0.125.0 profile still
+fails with TS2304 without the declaration. Remove the workaround when the minimum
+profile passes the strict check without it.
 
 `@lynx-js/types` 4.2.1 includes a legacy `react.JSX` augmentation that conflicts with
 React 18 DOM input refs and shadows Lynx `SVGProps` during hoisted installs. The dev-only
