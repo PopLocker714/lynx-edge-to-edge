@@ -1,0 +1,7 @@
+scene,frames,minimum_gap_px,overlap_frames,max_error_px
+minimalCold60,50,47,0,0
+minimalColdAgain60,51,-85,7,132
+v8coldThird60,54,-218,6,263
+v8-60,155,44,0,3
+v8-120,233,44,0,2
+v8cold120,88,-162,9,207
