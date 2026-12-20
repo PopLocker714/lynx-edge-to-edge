@@ -22,9 +22,22 @@ internal class ImeExtentQuery private constructor(
     val startedAt = SystemClock.uptimeMillis()
 
     @Volatile
-    private var measured = -1
+    private var measured = PENDING
 
-    val ready: Boolean get() = measured >= 0
+    val ready: Boolean get() = measured != PENDING
+
+    fun blocksReopen(view: View): Boolean =
+        when (measured) {
+            PENDING, HIDDEN -> isCurrent(view)
+            else -> false
+        }
+
+    private fun isCurrent(view: View): Boolean {
+        if (!view.isShown || view.windowToken !== token) return false
+        val root = view.rootView
+        return root.hasWindowFocus() && root.width == frame.width && root.height == frame.height &&
+            SystemClock.uptimeMillis() - startedAt < MAX_QUERY_AGE_MS
+    }
 
     /** Never block layout, or reuse a measurement across windows, resizes or floating keyboards. */
     fun largerExtent(
@@ -33,20 +46,14 @@ internal class ImeExtentQuery private constructor(
         upper: Int,
     ): Int? {
         val hint = measured
-        if (upper <= 0 || hint <= upper || !view.isShown || view.windowToken !== token) return null
-        val root = view.rootView
-        if (!root.hasWindowFocus() || root.width != frame.width ||
-            root.height != frame.height
-        ) {
-            return null
-        }
-        if (SystemClock.uptimeMillis() - startedAt >= MAX_QUERY_AGE_MS) return null
+        if (upper <= 0 || hint <= upper || !isCurrent(view)) return null
         return hint.takeIf { dockedBottom(insets) == upper }
     }
 
     private fun dockedBottom(insets: WindowInsets): Int {
         val ime = WindowInsets.Type.ime()
-        if (!insets.isVisible(ime) || insets.frame != frame) return 0
+        if (insets.frame != frame) return 0
+        if (!insets.isVisible(ime)) return HIDDEN
         val bottom = insets.getInsets(ime).bottom
         val rect = insets.getBoundingRects(ime).singleOrNull() ?: return 0
         return if (rect.left == 0 && rect.right == frame.width && rect.bottom == frame.height &&
@@ -59,6 +66,8 @@ internal class ImeExtentQuery private constructor(
     }
 
     companion object {
+        private const val PENDING = -1
+        private const val HIDDEN = -2
         private const val MAX_QUERY_AGE_MS = 80L
 
         // Both prepare and start can run before a worker has picked up the first request.

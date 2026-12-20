@@ -194,7 +194,10 @@ private class KeyboardStickyContainer(
                     if (runningAnimations.none { it === animation }) return insets
                     val firstFrame = initialProgress
                     initialProgress = false
-                    val confirmed = reopen.acceptsFrame()
+                    val grantPendingOrHidden =
+                        Build.VERSION.SDK_INT >= 35 && reopen.waitingForControl &&
+                            pendingExtent?.blocksReopen(this@KeyboardStickyContainer) == true
+                    val confirmed = reopen.acceptsFrame(grantPendingOrHidden)
                     if (confirmed && !firstFrame && pendingExtent != null &&
                         Build.VERSION.SDK_INT >= 35
                     ) {
@@ -276,7 +279,13 @@ private class KeyboardStickyContainer(
                 val navigation = types and WindowInsets.Type.navigationBars() != 0
                 val controlsIme = types and WindowInsets.Type.ime() != 0
                 reopen.controlsChanged(navigation.takeIf { controlsIme })
-                if (Build.VERSION.SDK_INT >= 35 && controlsIme && refreshExtentOnControl) {
+                if (Build.VERSION.SDK_INT >= 35 && controlsIme && !navigation &&
+                    reopen.waitingForControl
+                ) {
+                    // Control can return several frames before the window server withdraws a
+                    // provisional show. Only a fresh read for this grant can veto that rise.
+                    pendingExtent = ImeExtentQuery.start(this)
+                } else if (Build.VERSION.SDK_INT >= 35 && controlsIme && refreshExtentOnControl) {
                     // Control may be reissued after both initial reads saw the old geometry.
                     // Use the signal to refresh once. Its type mask says nothing about height.
                     refreshExtentOnControl = false

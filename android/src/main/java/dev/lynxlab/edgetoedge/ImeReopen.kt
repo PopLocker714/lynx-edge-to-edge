@@ -11,7 +11,8 @@ internal class ImeReopen {
     private var controlsNavigation: Boolean? = null
     private var interruptedHide = false
 
-    val tracking: Boolean get() = state == State.WAITING_FOR_CONTROL || state == State.REOPENING
+    val waitingForControl: Boolean get() = state == State.WAITING_FOR_CONTROL
+    val tracking: Boolean get() = waitingForControl || state == State.REOPENING
 
     fun controlsChanged(navigation: Boolean?) {
         controlsNavigation = navigation
@@ -44,13 +45,13 @@ internal class ImeReopen {
         return true
     }
 
-    fun acceptsFrame(): Boolean {
-        if (state == State.WAITING_FOR_CONTROL &&
-            controlsNavigation != true
-        ) {
+    fun acceptsFrame(grantPendingOrHidden: Boolean = false): Boolean {
+        if (waitingForControl) {
+            if (controlsNavigation == true) return false
+            if (controlsNavigation == false && grantPendingOrHidden) return false
             state = State.REOPENING
         }
-        return state != State.WAITING_FOR_CONTROL && state != State.WITHDRAWN
+        return state != State.WITHDRAWN
     }
 
     fun reset() {

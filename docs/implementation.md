@@ -50,6 +50,10 @@ Pre-draw only records the position and progress used as the next frame's anchor.
 An interrupted hide may be followed by two shows. The view tracks actual changes of
 inset control during that hide. A withdrawn show can finish the descent but cannot
 lift the panel. A zero target in the same traversal can revoke a provisional lift.
+On API 35+ control can return while the window manager still reports a hidden IME.
+After an interrupted hide, the view checks the new grant against a fresh window
+snapshot. A pending read or a confirmed hidden IME can veto that provisional rise.
+Stale, unavailable or mismatched snapshots fall back to the system callbacks.
 
 On API 35+ a window metrics read can reveal a larger docked IME than the animation's
 frozen upper bound. Reads run off the UI thread, only on opening and control changes.
