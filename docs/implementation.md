@@ -40,6 +40,29 @@ each view. Multi-scene/floating keyboard behavior still needs device QA.
 controls status-bar style/visibility. All package bar setters remain no-ops on iOS. App navigation
 bars and the Home indicator are separate concepts.
 
+## Android keyboard motion
+
+The sticky container owns one IME animation per view. For an active opening, it updates
+the translation and dispatches `keyboardmotion` during inset progress, before layout.
+The [first progress callback](https://developer.android.com/reference/android/view/WindowInsetsAnimation.Callback)
+can run after layout. The container uses that sample to establish the starting position.
+Pre-draw only records the position and progress used as the next frame's anchor.
+An interrupted hide may be followed by two shows. The view tracks actual changes of
+inset control during that hide. A withdrawn show can finish the descent but cannot
+lift the panel. A zero target in the same traversal can revoke a provisional lift.
+
+On API 35+ a window metrics read can reveal a larger docked IME than the animation's
+frozen upper bound. Reads run off the UI thread, only on opening and control changes.
+The view checks window identity, size, focus, age and docked bounds before using a result.
+It preserves the [remaining translation of the IME surface](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/view/InsetsAnimationControlImpl.java#313)
+and limits large corrections to one step per draw at the display's refresh rate.
+The OS can already have shown part of the keyboard by the time the new geometry arrives.
+
+For a chat spacer, apply the latest height synchronously on the Lynx main thread.
+Treat each sample as an absolute value. A frame can contain several callbacks.
+Keep `appliedBottomInset` in the same logical units as `detail.height` and subtract
+it once. Neither field describes the number of opaque pixels in the keyboard surface.
+
 ## iOS host loading contract
 
 In the checked Sparkling `2.1.0-rc.36` baseline, `SPKViewController.viewDidLoad` starts loading

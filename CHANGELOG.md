@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- On Android, ignore withdrawn keyboard openings during a rapid close and reopen.
+- Deliver corrected keyboard motion before layout so a main-thread spacer can follow the native panel in the same frame.
+
 ## 0.2.0
 
 - Add `KeyboardStickyView` for native keyboard-following layout on Android API 30+ and iOS 15+.

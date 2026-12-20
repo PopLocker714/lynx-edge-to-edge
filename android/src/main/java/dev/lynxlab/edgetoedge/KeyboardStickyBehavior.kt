@@ -3,13 +3,10 @@ package dev.lynxlab.edgetoedge
 import android.animation.ValueAnimator
 import android.content.Context
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
-import android.util.Size
 import android.view.ViewTreeObserver
 import android.view.WindowInsets
-import android.view.WindowManager
+import android.view.WindowInsetsController
 import android.view.animation.DecelerateInterpolator
 import androidx.annotation.RequiresApi
 import androidx.core.view.ViewCompat
@@ -24,14 +21,6 @@ import com.lynx.tasm.behavior.ui.view.AndroidView
 import com.lynx.tasm.behavior.ui.view.UIView
 import com.lynx.tasm.event.EventsListener
 import com.lynx.tasm.event.LynxDetailEvent
-import com.lynx.tasm.utils.ContextUtils
-import java.util.concurrent.RejectedExecutionException
-import java.util.concurrent.SynchronousQueue
-import java.util.concurrent.ThreadPoolExecutor
-import java.util.concurrent.TimeUnit
-
-private val imeMetricsExecutor = ThreadPoolExecutor(0, 1, 1L, TimeUnit.SECONDS, SynchronousQueue())
-private val mainHandler = Handler(Looper.getMainLooper())
 
 /** Register with the host's LynxViewBuilder before building the LynxView. */
 class KeyboardStickyBehavior : Behavior("lynx-keyboard-sticky-view") {
@@ -83,14 +72,20 @@ private class KeyboardStickyContainer(
     private val position = IntArray(2)
     private var activeAnimation: WindowInsetsAnimationCompat? = null
     private var openExtent = 0
-    private var animationBottom: Int? = null
+    private var initialProgress = true
     private var openingMotion: ImeOpeningMotion? = null
     private var interruptedOpening: ImeOpeningMotion? = null
-    private var awaitingMetrics = false
+    private var pendingExtent: ImeExtentQuery? = null
+    private var preparedExtent: ImeExtentQuery? = null
+    private var refreshExtentOnControl = false
     private var observedDraws: ViewTreeObserver? = null
     private var lastDrawnHeight = 0f
+    private var lastDrawnProgress = 0f
+    private val advanceSettledMotion = Runnable { advanceOpeningMotion() }
     private val expireStaleInset = Runnable { syncSettledInsets() }
     private val correction = ImeCorrection()
+    private val reopen = ImeReopen()
+    private var removeControlsListener: (() -> Unit)? = null
     private val finishFrame =
         Runnable {
             correction.finishFrame { syncSettledInsets() }
@@ -101,8 +96,8 @@ private class KeyboardStickyContainer(
     private val layoutListener = ViewTreeObserver.OnGlobalLayoutListener { syncSettledInsets() }
     private val drawListener =
         ViewTreeObserver.OnPreDrawListener {
-            drawOpeningMotion()
-            lastDrawnHeight = lastHeight.takeIf(Float::isFinite) ?: 0f
+            // Observation only. Lynx needs the motion event before this traversal's layout.
+            rememberDraw()
             true
         }
 
@@ -117,8 +112,15 @@ private class KeyboardStickyContainer(
             override fun onPrepare(animation: WindowInsetsAnimationCompat) {
                 if (animation.typeMask and ime != 0) {
                     val replacing =
-                        activeAnimation != null || correction.awaitingFrame || animator != null
-                    val interruptedHeight = if (replacing) lastHeight else Float.NaN
+                        activeAnimation != null || correction.awaitingFrame ||
+                            animator != null || openingMotion != null
+                    val interruptedHeight =
+                        when {
+                            openingMotion != null -> lastDrawnHeight
+                            replacing -> lastHeight
+                            else -> Float.NaN
+                        }
+                    reopen.prepare(replacing)
                     removeCallbacks(finishFrame)
                     interruptedOpening = openingMotion
                     stopOpeningMotion()
@@ -126,7 +128,12 @@ private class KeyboardStickyContainer(
                     animator = null
                     correction.beginAnimation(interruptedHeight)
                     activeAnimation = animation
-                    animationBottom = null
+                    initialProgress = true
+                    if (!replacing && lastHeight == 0f && Build.VERSION.SDK_INT >= 35 &&
+                        ValueAnimator.areAnimatorsEnabled()
+                    ) {
+                        preparedExtent = ImeExtentQuery.start(this@KeyboardStickyContainer)
+                    }
                 }
             }
 
@@ -138,34 +145,41 @@ private class KeyboardStickyContainer(
                     openExtent = bounds.upperBound.bottom
                     val rootInsets = ViewCompat.getRootWindowInsets(this@KeyboardStickyContainer)
                     val settledBottom = rootInsets?.getInsets(ime)?.bottom
-                    interruptedOpening?.let { previous ->
-                        if (settledBottom != null) {
-                            val extent =
-                                if (settledBottom ==
-                                    0
-                                ) {
-                                    maxOf(openExtent, previous.openBottom)
-                                } else {
-                                    openExtent
-                                }
-                            openingMotion =
-                                ImeOpeningMotion.handoff(
-                                    openExtent,
-                                    null,
-                                    settledBottom,
-                                    extent,
-                                    lastDrawnHeight,
-                                )
-                            observeDraws()
+                    reopen.start(settledBottom, openExtent)
+                    // A read started in prepare can finish between inset dispatch and pre-draw.
+                    // Keep the result for the next progress callback without moving during layout.
+                    if (Build.VERSION.SDK_INT >= 35 && preparedExtent?.ready == true &&
+                        openingMotion == null && settledBottom == openExtent &&
+                        bounds.lowerBound.bottom == 0
+                    ) {
+                        observeDraws()
+                        pendingExtent = preparedExtent
+                        consumeOpeningExtent()
+                    }
+                    val appliedEarly = openingMotion != null
+                    val handoff =
+                        settledBottom?.let {
+                            interruptedOpening?.replacement(openExtent, it, lastDrawnHeight)
                         }
+                    if (handoff != null) {
+                        openingMotion = handoff
+                        observeDraws()
+                    } else if (reopen.tracking) {
+                        observeDraws()
+                        openingMotion = ImeOpeningMotion.reopen(openExtent, lastDrawnHeight)
                     }
                     interruptedOpening = null
-                    if (Build.VERSION.SDK_INT >= 35 && ValueAnimator.areAnimatorsEnabled() &&
+                    if (!appliedEarly && Build.VERSION.SDK_INT >= 35 &&
+                        ValueAnimator.areAnimatorsEnabled() &&
                         bounds.lowerBound.bottom == 0 && openExtent > 0 &&
                         settledBottom == openExtent
                     ) {
-                        requestOpeningExtent(animation, openExtent)
+                        // The server might still have had stale geometry at onPrepare.
+                        pendingExtent = ImeExtentQuery.start(this@KeyboardStickyContainer)
+                        refreshExtentOnControl = openingMotion == null
+                        if (pendingExtent != null) observeDraws()
                     }
+                    preparedExtent = null
                 }
                 return bounds
             }
@@ -177,13 +191,21 @@ private class KeyboardStickyContainer(
                 val animation = activeAnimation
                 if (animation != null) {
                     val bottom = insets.getInsets(ime).bottom
-                    val ownsFrame = runningAnimations.any { it === animation }
-                    if (ownsFrame) animationBottom = bottom
+                    if (runningAnimations.none { it === animation }) return insets
+                    val firstFrame = initialProgress
+                    initialProgress = false
+                    val confirmed = reopen.acceptsFrame()
+                    if (confirmed && !firstFrame && pendingExtent != null &&
+                        Build.VERSION.SDK_INT >= 35
+                    ) {
+                        consumeOpeningExtent()
+                    }
                     val motion = openingMotion
-                    if (motion != null && ownsFrame) {
-                        motion.recordFrame(bottom, animation.interpolatedFraction)
-                        postInvalidateOnAnimation()
-                    } else if (motion == null) {
+                    if (motion != null) {
+                        motion.recordFrame(bottom, animation.interpolatedFraction, confirmed)
+                        // onStart dispatches its initial progress during pre-draw.
+                        if (!firstFrame || (motion.isHandoff && confirmed)) advanceOpeningMotion()
+                    } else if (confirmed) {
                         updateMotion(insets, openExtent)
                     }
                 }
@@ -194,7 +216,9 @@ private class KeyboardStickyContainer(
                 if (activeAnimation === animation) {
                     activeAnimation = null
                     correction.endAnimation(openExtent)
-                    awaitingMetrics = false
+                    refreshExtentOnControl = false
+                    preparedExtent = null
+                    pendingExtent = null
                     if (openingMotion?.end(SystemClock.uptimeMillis()) == true) {
                         postDelayed(expireStaleInset, ImeOpeningMotion.STALE_INSET_MS)
                     }
@@ -206,8 +230,19 @@ private class KeyboardStickyContainer(
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
+        if (Build.VERSION.SDK_INT >= 30) observeControls()
         ViewCompat.setWindowInsetsAnimationCallback(this, animationCallback)
         ViewCompat.setOnApplyWindowInsetsListener(this) { _, insets ->
+            if (activeAnimation != null && reopen.apply(insets.getInsets(ime).bottom) &&
+                lastHeight > lastDrawnHeight
+            ) {
+                // onProgress and a revoked target can arrive inside the same traversal.
+                // Undo both provisional outputs before the panel or its spacer can be drawn.
+                renderMotion(lastDrawnHeight, lastDrawnProgress)
+            }
+            if (Build.VERSION.SDK_INT >= 35 && preparedExtent != null && openingMotion == null) {
+                applyPreparedExtent(insets)
+            }
             if (activeAnimation == null) updateMotion(insets, 0)
             insets
         }
@@ -217,10 +252,12 @@ private class KeyboardStickyContainer(
     }
 
     override fun onDetachedFromWindow() {
+        removeControlsListener?.invoke()
+        removeControlsListener = null
+        reopen.reset()
         cancelCorrection()
         stopOpeningMotion()
         interruptedOpening = null
-        animationBottom = null
         viewTreeObserver.removeOnGlobalLayoutListener(layoutListener)
         ViewCompat.setOnApplyWindowInsetsListener(this, null)
         ViewCompat.setWindowInsetsAnimationCallback(this, null)
@@ -229,6 +266,28 @@ private class KeyboardStickyContainer(
         lastProgress = Float.NaN
         translationY = 0f
         super.onDetachedFromWindow()
+    }
+
+    @RequiresApi(30)
+    private fun observeControls() {
+        val controller = windowInsetsController ?: return
+        val listener =
+            WindowInsetsController.OnControllableInsetsChangedListener { _, types ->
+                val navigation = types and WindowInsets.Type.navigationBars() != 0
+                val controlsIme = types and WindowInsets.Type.ime() != 0
+                reopen.controlsChanged(navigation.takeIf { controlsIme })
+                if (Build.VERSION.SDK_INT >= 35 && controlsIme && refreshExtentOnControl) {
+                    // Control may be reissued after both initial reads saw the old geometry.
+                    // Use the signal to refresh once. Its type mask says nothing about height.
+                    refreshExtentOnControl = false
+                    ImeExtentQuery.start(this)?.let {
+                        pendingExtent = it
+                        observeDraws()
+                    }
+                }
+            }
+        controller.addOnControllableInsetsChangedListener(listener)
+        removeControlsListener = { controller.removeOnControllableInsetsChangedListener(listener) }
     }
 
     private fun syncSettledInsets() {
@@ -253,7 +312,8 @@ private class KeyboardStickyContainer(
         openingMotion?.let { motion ->
             if (motion.settle(bottom, SystemClock.uptimeMillis(), correction.awaitingFrame)) {
                 removeCallbacks(expireStaleInset)
-                postInvalidateOnAnimation()
+                removeCallbacks(advanceSettledMotion)
+                postOnAnimation(advanceSettledMotion)
             }
             return
         }
@@ -324,91 +384,40 @@ private class KeyboardStickyContainer(
     }
 
     @RequiresApi(35)
-    private fun requestOpeningExtent(
-        animation: WindowInsetsAnimationCompat,
-        upper: Int,
-    ) {
-        if (!isShown) return
-        val activity = ContextUtils.getActivity(context) ?: return
-        val root = rootView
-        if (activity.window.decorView !== root || !root.hasWindowFocus()) return
-        val token = windowToken ?: return
-        val insets = rootWindowInsets ?: return
-        val nativeIme = WindowInsets.Type.ime()
-        if (!insets.isVisible(nativeIme)) return
-        val frame = insets.frame
-        if (root.width != frame.width || root.height != frame.height) return
-        if (dockedImeBottom(insets, nativeIme, frame) != upper) return
-
-        val startedAt = SystemClock.uptimeMillis()
-        val manager = activity.windowManager
-        awaitingMetrics = true
+    private fun applyPreparedExtent(insets: WindowInsetsCompat) {
+        val query = preparedExtent ?: return
+        val native = insets.toWindowInsets() ?: return
+        val upper = insets.getInsets(ime).bottom
+        val hint = query.largerExtent(this, native, upper) ?: return
+        // We still have a layout pass in this traversal. The first onProgress will be too late.
         observeDraws()
-        // The server can already know the new extent while the view's animated insets are frozen.
-        try {
-            imeMetricsExecutor.execute {
-                val hint =
-                    try {
-                        dockedImeBottom(manager.currentWindowMetrics.windowInsets, nativeIme, frame)
-                    } catch (_: WindowManager.InvalidDisplayException) {
-                        0
-                    }
-                mainHandler.post {
-                    if (activeAnimation !== animation) return@post
-                    awaitingMetrics = false
-                    val stillOpening =
-                        isShown && windowToken === token && rootView === root &&
-                            root.hasWindowFocus() &&
-                            rootWindowInsets?.getInsets(nativeIme)?.bottom == upper &&
-                            root.width == frame.width && root.height == frame.height &&
-                            SystemClock.uptimeMillis() - startedAt < ImeOpeningMotion.RAMP_MS
-                    if (hint > upper && stillOpening) {
-                        val current = openingMotion
-                        val motion =
-                            if (current == null) {
-                                ImeOpeningMotion.opening(upper, hint, startedAt, lastDrawnHeight)
-                            } else {
-                                ImeOpeningMotion.handoff(upper, hint, hint, hint, lastDrawnHeight)
-                            }
-                        animationBottom?.let {
-                            motion.recordFrame(
-                                it,
-                                animation.interpolatedFraction,
-                            )
-                        }
-                        openingMotion = motion
-                        postInvalidateOnAnimation()
-                    }
-                    stopObservingDrawsIfIdle()
-                }
-            }
-        } catch (_: RejectedExecutionException) {
-            // A previous window query is still in flight. Insets callbacks continue as usual.
-            awaitingMetrics = false
-            stopObservingDrawsIfIdle()
-        }
+        val motion = ImeOpeningMotion.opening(upper, hint, lastDrawnHeight)
+        motion.recordFrame(0, 0f)
+        openingMotion = motion
+        advanceOpeningMotion()
     }
 
     @RequiresApi(35)
-    private fun dockedImeBottom(
-        insets: WindowInsets,
-        imeType: Int,
-        frame: Size,
-    ): Int {
-        if (!insets.isVisible(imeType) || insets.frame != frame) return 0
-        val bottom = insets.getInsets(imeType).bottom
-        if (bottom <= 0) return 0
-        val rect = insets.getBoundingRects(imeType).singleOrNull() ?: return 0
-        return if (rect.left == 0 && rect.right == frame.width && rect.bottom == frame.height &&
-            rect.height() == bottom
-        ) {
-            bottom
-        } else {
-            0
+    private fun consumeOpeningExtent() {
+        val query = pendingExtent ?: return
+        if (!query.ready) return
+        pendingExtent = null
+        // Consume on the IME callback itself. Posting a main-thread task can miss this layout.
+        val upper = openExtent
+        val hint = rootWindowInsets?.let { query.largerExtent(this, it, upper) }
+        if (hint != null) {
+            refreshExtentOnControl = false
+            openingMotion =
+                if (openingMotion == null) {
+                    ImeOpeningMotion.opening(upper, hint, lastDrawnHeight)
+                } else {
+                    ImeOpeningMotion.handoff(upper, hint, hint, hint, lastDrawnHeight)
+                }
         }
+        stopObservingDrawsIfIdle()
     }
 
-    private fun drawOpeningMotion() {
+    private fun advanceOpeningMotion() {
         val motion = openingMotion ?: return
         val host = hostView() ?: return
         val root = rootView
@@ -419,33 +428,47 @@ private class KeyboardStickyContainer(
         val y = (position[1] - rootY).toFloat()
         val density = resources.displayMetrics.density
         val frame =
-            motion.draw(SystemClock.uptimeMillis()) { bottom ->
+            motion.draw(
+                lastDrawnHeight,
+                display?.refreshRate,
+            ) { bottom ->
                 keyboardOverlap(y, host.height.toFloat(), root.height.toFloat(), bottom) / density
             } ?: return
         renderMotion(frame.height, frame.progress)
         if (frame.complete) {
             stopOpeningMotion()
             correction.reset()
-        } else if (frame.needsAnotherFrame) {
-            postInvalidateOnAnimation()
+        } else if (activeAnimation == null && frame.needsAnotherFrame) {
+            // appliedInset can absorb the entire step. Without a layout listener or a changed
+            // translation the frame still needs a traversal to commit its new height.
+            invalidate()
+            postOnAnimation(advanceSettledMotion)
         }
+    }
+
+    private fun rememberDraw() {
+        lastDrawnHeight = lastHeight.takeIf(Float::isFinite) ?: 0f
+        lastDrawnProgress = lastProgress.takeIf(Float::isFinite) ?: 0f
     }
 
     private fun observeDraws() {
         if (observedDraws != null) return
-        if (openingMotion == null) lastDrawnHeight = lastHeight.takeIf(Float::isFinite) ?: 0f
+        if (openingMotion == null) rememberDraw()
         observedDraws = viewTreeObserver.also { it.addOnPreDrawListener(drawListener) }
     }
 
     private fun stopOpeningMotion() {
+        refreshExtentOnControl = false
+        preparedExtent = null
+        removeCallbacks(advanceSettledMotion)
         removeCallbacks(expireStaleInset)
         openingMotion = null
-        awaitingMetrics = false
+        pendingExtent = null
         stopObservingDrawsIfIdle()
     }
 
     private fun stopObservingDrawsIfIdle() {
-        if (openingMotion != null || awaitingMetrics) return
+        if (openingMotion != null || pendingExtent != null) return
         observedDraws?.takeIf { it.isAlive }?.removeOnPreDrawListener(drawListener)
         observedDraws = null
     }

@@ -140,8 +140,17 @@ and `progress` (0 hidden, 1 fully open). `appliedBottomInset` only reduces the s
 pass the bottom space already reserved by your layout. Apply keyboard avoidance once.
 
 On Android API 30+, the native panel updates during the system IME animation callback.
-If Android increases the inset immediately after opening, the panel eases into place.
-During this correction, `height` follows the panel and `progress` stays at 1.
+For a chat, attach `main-thread:bindkeyboardmotion` to the panel and set a sibling
+spacer's height to `Math.max(0, detail.height - bottom)` in the same main-thread
+handler. Use the same `bottom` as `appliedBottomInset`. Keep that spacer outside
+the panel. Avoid a second transition or a React state update on every frame.
+
+On Android 15+ the panel can use a larger docked IME measurement while Android
+still reports a short animation. Motion events follow the panel before layout
+during this correction. If the height changes only after opening, `progress`
+stays at 1 while `height` catches up. The OS can show the keyboard surface before
+the app receives its final size, so the input can be briefly covered.
+
 On iOS 15+, its display link requests the attached screen’s maximum refresh rate while
 tracking motion and pauses at rest. For ProMotion iPhones, enable the Boolean
 `CADisableMinimumFrameDurationOnPhone` in the **application** Info.plist. UIKit chooses
